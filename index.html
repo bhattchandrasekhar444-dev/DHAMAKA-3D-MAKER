@@ -23,7 +23,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
     }
 
     body {
@@ -36,11 +36,11 @@
 
     .app-container {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      padding-bottom: 40px;
+      padding-bottom: 44px;
     }
 
     header {
@@ -98,11 +98,17 @@
     }
 
     .section-label {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
+    }
+
+    .hint-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     .api-row {
@@ -206,6 +212,76 @@
       font-weight: 600;
     }
 
+    .upload-area {
+      border: 1.5px dashed #3b4256;
+      background: #11141c;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary);
+    }
+
+    .upload-btn-label {
+      display: inline-block;
+      background: var(--chip-bg);
+      color: var(--accent);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #imageInput {
+      display: none;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .preview-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      aspect-ratio: 1 / 1;
+      background: #11141c;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-img-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 22px;
+      height: 22px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .generate-btn {
       width: 100%;
       background: linear-gradient(135deg, #ff5722, #ff8f00);
@@ -276,9 +352,10 @@
     }
 
     .status-msg {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: #ff8a80;
       text-align: center;
+      line-height: 1.4;
     }
   </style>
 </head>
@@ -287,7 +364,7 @@
     <header>
       <div class="brand">
         <h1>DHAMAKA 3D</h1>
-        <p>Shorts &amp; Script Studio</p>
+        <p>Shorts, Photos &amp; Script Studio (नेपाली • हिन्दी • English)</p>
       </div>
       <div class="header-actions">
         <button class="icon-btn" id="toggleKeyBtn" title="API Key Settings">🔑 Key</button>
@@ -327,8 +404,9 @@
       <div class="control-group">
         <div class="control-title">Dialogue Language</div>
         <div class="segment-row" data-group="language">
-          <button class="seg-btn active" data-val="हिन्दी">हिन्दी</button>
-          <button class="seg-btn" data-val="नेपाली">नेपाली</button>
+          <button class="seg-btn active" data-val="नेपाली">नेपाली</button>
+          <button class="seg-btn" data-val="हिन्दी">हिन्दी</button>
+          <button class="seg-btn" data-val="English">English</button>
         </div>
       </div>
 
@@ -351,8 +429,18 @@
     </div>
 
     <div class="card">
-      <div class="section-label">Scene Idea or Hook</div>
-      <textarea id="premiseInput" rows="3" placeholder="Optional: Enter a quick idea, punchline, or setting (e.g. Yamlok court argument, late-night street standoff)"></textarea>
+      <div class="section-label">Upload Reference Photos (Optional)</div>
+      <p class="hint-text">क्यारेक्टर वा सिनको फोटो अपलोड गरेर *"यो फोटोसँग मिल्ने सिन वा भिलेन बनाइदेउ"* भनेर सोध्न सक्नुहुन्छ।</p>
+      <div class="upload-area" id="uploadDropZone">
+        <label for="imageInput" class="upload-btn-label">📷 Choose Photos</label>
+        <input type="file" id="imageInput" accept="image/*" multiple />
+      </div>
+      <div class="preview-grid" id="previewGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">Scene Idea or Question (नेपाली • हिन्दी • English)</div>
+      <textarea id="premiseInput" rows="3" placeholder="नेपाली, हिन्दी वा English मा लेख्नुहोस् (जस्तै: यो फोटो हेरेर भिलेनको आइडिया र डाइलग बनाइदेउ / यमलोकमा रमाइलो सिन बनाउ)"></textarea>
     </div>
 
     <button class="generate-btn" id="generateBtn">Generate Scene</button>
@@ -360,7 +448,7 @@
 
     <div class="card output-card" id="outputCard">
       <div class="output-header">
-        <span class="meta-badge" id="metaBadge">9:16 | हिन्दी | 30s</span>
+        <span class="meta-badge" id="metaBadge">9:16 | नेपाली | 30s</span>
         <div class="output-actions">
           <button class="icon-btn" id="copyBtn">📋 Copy All</button>
           <button class="icon-btn" id="regenBtn">↻ Regenerate</button>
@@ -368,7 +456,7 @@
       </div>
 
       <div>
-        <div class="box-label">Visual &amp; Framing Prompt</div>
+        <div class="box-label">Visual, Character &amp; Framing Prompt</div>
         <div class="output-box" id="visualOutput"></div>
       </div>
 
@@ -392,9 +480,11 @@
 
     let characters = [...defaultCharacters];
     let selectedCharacters = new Set(["यमराज", "चित्रगुप्त"]);
+    let uploadedImages = [];
+
     const state = {
       mood: "Comedy",
-      language: "हिन्दी",
+      language: "नेपाली",
       ratio: "9:16",
       length: "30s"
     };
@@ -408,6 +498,8 @@
     const visualOutput = document.getElementById("visualOutput");
     const scriptOutput = document.getElementById("scriptOutput");
     const metaBadge = document.getElementById("metaBadge");
+    const imageInput = document.getElementById("imageInput");
+    const previewGrid = document.getElementById("previewGrid");
 
     const savedKey = localStorage.getItem("dhamaka_gemini_key");
     if (savedKey) {
@@ -422,6 +514,7 @@
     document.getElementById("saveKeyBtn").addEventListener("click", () => {
       const val = apiKeyInput.value.trim();
       if (!val) {
+        statusMsg.style.color = "#ff8a80";
         statusMsg.textContent = "कृपया पहिले Gemini API Key पेस्ट गर्नुहोस्।";
         return;
       }
@@ -473,8 +566,65 @@
       });
     });
 
+    function renderImagePreviews() {
+      previewGrid.innerHTML = "";
+      uploadedImages.forEach((img, index) => {
+        const item = document.createElement("div");
+        item.className = "preview-item";
+
+        const el = document.createElement("img");
+        el.src = img.dataUrl;
+        el.alt = `Uploaded photo ${index + 1}`;
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "remove-img-btn";
+        delBtn.type = "button";
+        delBtn.textContent = "✕";
+        delBtn.title = "Remove photo";
+        delBtn.addEventListener("click", () => {
+          uploadedImages.splice(index, 1);
+          renderImagePreviews();
+        });
+
+        item.appendChild(el);
+        item.appendChild(delBtn);
+        previewGrid.appendChild(item);
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          const base64 = String(dataUrl).split(",")[1] || "";
+          resolve({
+            mimeType: file.type || "image/jpeg",
+            base64,
+            dataUrl
+          });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    imageInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        if (uploadedImages.length >= 6) break;
+        const processed = await fileToBase64(file);
+        uploadedImages.push(processed);
+      }
+      renderImagePreviews();
+      imageInput.value = "";
+    });
+
     document.getElementById("resetBtn").addEventListener("click", () => {
       selectedCharacters.clear();
+      uploadedImages = [];
+      renderImagePreviews();
       document.getElementById("premiseInput").value = "";
       outputCard.classList.remove("visible");
       statusMsg.textContent = "";
@@ -493,30 +643,45 @@
       const cast = selectedCharacters.size > 0
         ? Array.from(selectedCharacters).join(", ")
         : "यमराज, चित्रगुप्त";
-      const premise = document.getElementById("premiseInput").value.trim() || "Surprise funny & engaging short scene";
+      const userPrompt = document.getElementById("premiseInput").value.trim()
+        || (uploadedImages.length > 0
+          ? "Analyze the uploaded photo(s) and create a matching 3D short scene, character/villain concept, visual prompt, and dialogues."
+          : "Create a funny, engaging short scene.");
 
-      const prompt = `You are a Pixar-style 3D animated short-video director and scriptwriter for YouTube Shorts and Reels.
+      const instructionText = `You are a multilingual (Nepali, Hindi, English) Pixar-style 3D animated short-video director, character/villain designer, and scriptwriter for YouTube Shorts and Reels.
+Understand the user's request whether written in Nepali, Hindi, or English, and inspect any attached reference images carefully to match or build upon their look, mood, or villain/character concept.
+
 Create a ${state.length} ${state.mood} scene in ${state.ratio} framing.
-Characters: ${cast}
-Dialogue Language: ${state.language}
-Premise / Idea: ${premise}
+Selected Characters: ${cast}
+Target Dialogue Language: ${state.language}
+User Request / Idea: ${userPrompt}
 
 Return ONLY valid JSON with two string fields:
-1. "visual_prompt": A vivid, ready-to-use 3D Pixar-inspired visual & camera framing prompt describing the characters, expressions, lighting, setting, and ${state.ratio} composition.
+1. "visual_prompt": A vivid, ready-to-use 3D Pixar-inspired visual, character/villain design, and camera framing prompt describing the characters/villains, expressions, lighting, setting, and ${state.ratio} composition (incorporating details from any uploaded images).
 2. "script": A punchy scene-by-scene breakdown (Scene 1, Scene 2, Scene 3) with brief camera/action cues and sharp, natural ${state.language} dialogues.`;
 
+      const parts = [{ text: instructionText }];
+      for (const img of uploadedImages) {
+        parts.push({
+          inlineData: {
+            mimeType: img.mimeType,
+            data: img.base64
+          }
+        });
+      }
+
       generateBtn.disabled = true;
-      generateBtn.textContent = "Generating scene...";
+      generateBtn.textContent = uploadedImages.length > 0 ? "Analyzing photos & generating..." : "Generating scene...";
       statusMsg.textContent = "";
 
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
+              contents: [{ parts }],
               generationConfig: { responseMimeType: "application/json" }
             })
           }
