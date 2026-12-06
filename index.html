@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DHAMAKA 3D MAKER — Photo Edit & Script Studio</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>DHAMAKA.AI — Your personal</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #181b24;
-      --card-border: #2a2f3d;
+      --bg: #0b0d13;
+      --card: #151822;
+      --card-border: #262b3a;
       --primary: #ff5722;
-      --primary-hover: #ff7043;
       --accent: #ffb300;
-      --text: #f4f6fb;
+      --text: #f5f7fc;
       --muted: #9aa3b2;
-      --chip-bg: #222634;
-      --chip-active: #ff5722;
-      --radius: 14px;
+      --chip-bg: #1e2230;
+      --success: #81c784;
+      --danger: #ff8a80;
+      --radius: 16px;
     }
 
     * {
@@ -29,48 +30,173 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
+      min-height: 100vh;
+    }
+
+    .layout-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .side-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 40;
+    }
+
+    .side-backdrop.open {
+      display: block;
+    }
+
+    .side-profile {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 285px;
+      height: 100vh;
+      background: #12151e;
+      border-right: 1px solid var(--card-border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      overflow-y: auto;
+    }
+
+    .side-profile.open {
+      transform: translateX(0);
+    }
+
+    @media (min-width: 840px) {
+      .side-backdrop {
+        display: none !important;
+      }
+
+      .side-profile {
+        position: sticky;
+        top: 0;
+        transform: none;
+        flex-shrink: 0;
+      }
+
+      .mobile-profile-btn {
+        display: none !important;
+      }
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff5722, #ffb300);
+      color: #11141c;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .profile-role {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .credit-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 13px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .credit-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .credit-big {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .credit-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 8px;
+      background: #0c0e14;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff5722, #ffb300);
+      transition: width 0.25s ease;
+    }
+
+    .main-area {
+      flex: 1;
+      padding: 14px;
       display: flex;
       justify-content: center;
     }
 
     .app-container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding-bottom: 44px;
+      gap: 15px;
+      padding-bottom: 56px;
     }
 
-    header {
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(135deg, #1d212e, #151821);
-      padding: 16px 18px;
-      border-radius: var(--radius);
-      border: 1px solid var(--card-border);
-    }
-
-    .brand h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #ff7043, #ffb300);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand p {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
       gap: 8px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
@@ -78,8 +204,9 @@
       color: var(--text);
       border: 1px solid var(--card-border);
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.85rem;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -87,18 +214,75 @@
       border-color: var(--primary);
     }
 
+    .credits-pill {
+      background: rgba(255, 179, 0, 0.12);
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero-banner {
+      background: radial-gradient(circle at top, #271810 0%, #10131c 68%, #0b0d13 100%);
+      border: 1px solid #352922;
+      border-radius: 18px;
+      padding: 20px 16px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 30px rgba(255, 111, 0, 0.14);
+    }
+
+    .emblem-wrap {
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 0 16px rgba(255, 145, 0, 0.55));
+    }
+
+    .brand-title {
+      font-size: 2.05rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff3c4 0%, #ffb300 45%, #e65100 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .brand-personal {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f4f6fb;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .section-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
@@ -106,7 +290,7 @@
     }
 
     .hint-text {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       line-height: 1.4;
     }
@@ -120,12 +304,12 @@
     input[type="password"],
     textarea {
       width: 100%;
-      background: #11141c;
+      background: #0e1017;
       color: var(--text);
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
@@ -139,9 +323,9 @@
       color: var(--text);
       border: 1px solid var(--card-border);
       border-radius: 10px;
-      padding: 0 14px;
+      padding: 9px 12px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -149,6 +333,12 @@
     .small-btn:hover {
       background: var(--primary);
       border-color: var(--primary);
+    }
+
+    .danger-btn {
+      background: rgba(255, 138, 128, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(255, 138, 128, 0.35);
     }
 
     .chips-wrap {
@@ -163,15 +353,14 @@
       border: 1px solid var(--card-border);
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       user-select: none;
-      transition: 0.15s ease;
     }
 
     .chip.active {
-      background: var(--chip-active);
-      border-color: var(--chip-active);
+      background: var(--primary);
+      border-color: var(--primary);
       color: #fff;
       font-weight: 600;
     }
@@ -183,47 +372,42 @@
     }
 
     .control-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .segment-row {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .seg-btn {
       flex: 1;
+      min-width: 74px;
       background: var(--chip-bg);
       color: var(--text);
       border: 1px solid var(--card-border);
       padding: 9px 10px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
       text-align: center;
-      transition: 0.15s ease;
     }
 
     .seg-btn.active {
       background: rgba(255, 87, 34, 0.18);
       border-color: var(--primary);
-      color: #ffb300;
+      color: var(--accent);
       font-weight: 600;
     }
 
     .upload-area {
       border: 1.5px dashed #3b4256;
-      background: #11141c;
+      background: #0e1017;
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       text-align: center;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .upload-area:hover {
-      border-color: var(--primary);
     }
 
     .upload-btn-label {
@@ -233,7 +417,7 @@
       border: 1px solid var(--card-border);
       padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -246,7 +430,6 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 4px;
     }
 
     .preview-item {
@@ -255,7 +438,7 @@
       overflow: hidden;
       border: 1px solid var(--card-border);
       aspect-ratio: 1 / 1;
-      background: #11141c;
+      background: #0e1017;
     }
 
     .preview-item img {
@@ -277,16 +460,13 @@
       height: 22px;
       font-size: 0.75rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .edit-photo-box {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: #11141c;
+      background: #0e1017;
       border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 12px;
@@ -298,14 +478,14 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 12px;
-      font-size: 0.92rem;
+      padding: 11px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .secondary-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -313,7 +493,7 @@
       display: none;
       flex-direction: column;
       gap: 10px;
-      background: #11141c;
+      background: #0e1017;
       border: 1px solid var(--accent);
       border-radius: 12px;
       padding: 12px;
@@ -327,9 +507,9 @@
       width: 100%;
       border-radius: 10px;
       display: block;
-      max-height: 420px;
+      max-height: 400px;
       object-fit: contain;
-      background: #090b10;
+      background: #07090e;
     }
 
     .edited-actions {
@@ -347,7 +527,7 @@
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 9px 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -357,17 +537,15 @@
       background: linear-gradient(135deg, #ff5722, #ff8f00);
       color: #fff;
       border: none;
-      border-radius: var(--radius);
-      padding: 15px;
-      font-size: 1rem;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
-      letter-spacing: 0.4px;
-      box-shadow: 0 6px 20px rgba(255, 87, 34, 0.3);
     }
 
     .generate-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -404,155 +582,285 @@
     }
 
     .output-box {
-      background: #11141c;
+      background: #0e1017;
       border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 12px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       line-height: 1.55;
       white-space: pre-wrap;
     }
 
     .box-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
       text-transform: uppercase;
     }
 
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      background: #0e1017;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 11px;
+    }
+
+    .chat-msg {
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      max-width: 92%;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: rgba(255, 87, 34, 0.22);
+      border: 1px solid rgba(255, 87, 34, 0.5);
+    }
+
+    .chat-msg.ai {
+      align-self: flex-start;
+      background: var(--chip-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .inline-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .status-msg {
-      font-size: 0.84rem;
-      color: #ff8a80;
+      font-size: 0.83rem;
+      color: var(--danger);
       text-align: center;
       line-height: 1.4;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <header>
-      <div class="brand">
-        <h1>DHAMAKA 3D</h1>
-        <p>Photo Edit, Shorts &amp; Script Studio (नेपाली • हिन्दी • English)</p>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="toggleKeyBtn" title="API Key Settings">🔑 Key</button>
-        <button class="icon-btn" id="resetBtn" title="Reset All">↻ Reset</button>
-      </div>
-    </header>
+  <div class="side-backdrop" id="sideBackdrop"></div>
 
-    <div class="card" id="apiCard">
-      <div class="section-label">Gemini API Key (Saved Locally on Your Device)</div>
-      <div class="api-row">
-        <input type="password" id="apiKeyInput" placeholder="Paste your Gemini API Key (AIza...)" />
-        <button class="small-btn" id="saveKeyBtn">Save</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="section-label">Select Characters</div>
-      <div class="chips-wrap" id="characterChips"></div>
-      <div class="api-row">
-        <input type="text" id="customCharInput" placeholder="Add custom character (e.g. Golu, Inspector Chulbul)" />
-        <button class="small-btn" id="addCharBtn">+ Add</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="section-label">Scene Controls</div>
-
-      <div class="control-group">
-        <div class="control-title">Mood</div>
-        <div class="segment-row" data-group="mood">
-          <button class="seg-btn active" data-val="Comedy">Comedy</button>
-          <button class="seg-btn" data-val="Action">Action</button>
-          <button class="seg-btn" data-val="Suspense">Suspense</button>
+  <div class="layout-shell">
+    <aside class="side-profile" id="sideProfile">
+      <div class="profile-top">
+        <div class="avatar" id="sideAvatar">CB</div>
+        <div>
+          <div class="profile-name" id="sideProfileName">Chandra Shikhar Bhatt</div>
+          <div class="profile-role">DHAMAKA.AI • Your personal</div>
         </div>
       </div>
 
-      <div class="control-group">
-        <div class="control-title">Dialogue Language</div>
-        <div class="segment-row" data-group="language">
-          <button class="seg-btn active" data-val="नेपाली">नेपाली</button>
-          <button class="seg-btn" data-val="हिन्दी">हिन्दी</button>
-          <button class="seg-btn" data-val="English">English</button>
+      <div class="credit-box">
+        <div class="credit-title">Daily Credit Limit</div>
+        <div class="credit-big" id="sideCreditText">500 / 500 Daily Credits</div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="sideCreditMeter"></div>
+        </div>
+        <div class="credit-sub" id="sideCreditBreakdown">
+          हरेक दिन 500 क्रेडिट (Used: 0)<br />
+          • AI Chat: 5 credits<br />
+          • Script / Scene: 10 credits<br />
+          • Photo Edit: 25 credits
         </div>
       </div>
 
-      <div class="control-group">
-        <div class="control-title">Format (Aspect Ratio)</div>
-        <div class="segment-row" data-group="ratio">
-          <button class="seg-btn active" data-val="9:16">9:16 Shorts / Reels</button>
-          <button class="seg-btn" data-val="16:9">16:9</button>
+      <div class="credit-box">
+        <div class="credit-title">Profile Name</div>
+        <input type="text" id="sideNameInput" placeholder="Enter profile name" maxlength="40" />
+        <button class="small-btn" id="sideSaveNameBtn" type="button">Update Name</button>
+      </div>
+
+      <button class="small-btn" id="sideCloseBtn" type="button">Close Side Profile</button>
+    </aside>
+
+    <div class="main-area">
+      <div class="app-container">
+        <div class="top-bar">
+          <div class="top-actions">
+            <button class="icon-btn mobile-profile-btn" id="openProfileBtn" type="button">👤 Profile</button>
+            <button class="icon-btn" id="toggleKeyBtn" type="button">🔒 Key</button>
+            <button class="icon-btn" id="resetBtn" type="button">↻ Reset</button>
+          </div>
+          <span class="credits-pill" id="topCreditsPill">⚡ 500 / 500</span>
         </div>
-      </div>
 
-      <div class="control-group">
-        <div class="control-title">Target Length</div>
-        <div class="segment-row" data-group="length">
-          <button class="seg-btn" data-val="15s">15s</button>
-          <button class="seg-btn active" data-val="30s">30s</button>
-          <button class="seg-btn" data-val="60s">60s</button>
+        <div class="hero-banner">
+          <div class="emblem-wrap" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="94" height="94">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff176" />
+                  <stop offset="50%" stop-color="#ff9800" />
+                  <stop offset="100%" stop-color="#e65100" />
+                </linearGradient>
+                <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="45%" stop-color="#ffca28" />
+                  <stop offset="100%" stop-color="#ff5722" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="url(#ringGrad)" stroke-width="6" />
+              <circle cx="60" cy="60" r="36" fill="none" stroke="#ff9800" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85" />
+              <polygon points="69,14 34,66 57,66 47,106 86,52 62,52" fill="url(#boltGrad)" stroke="#fff3e0" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h1 class="brand-title">DHAMAKA.AI</h1>
+          <div class="brand-personal">Your personal</div>
+          <p class="brand-sub">फोटो भिडियो एडिटर • All Languages • AI Chat &amp; Script</p>
         </div>
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="section-label">Upload Photos &amp; AI Photo Edit</div>
-      <p class="hint-text">फोटो अपलोड गरेर तल निर्देशन लेखी सिधै फोटो एडिट गर्नुहोस्, वा सिनको रेफरेन्समा प्रयोग गर्नुहोस्।</p>
-      <div class="upload-area" id="uploadDropZone">
-        <label for="imageInput" class="upload-btn-label">📷 Choose Photos</label>
-        <input type="file" id="imageInput" accept="image/*" multiple />
-      </div>
-      <div class="preview-grid" id="previewGrid"></div>
-
-      <div class="edit-photo-box">
-        <div class="control-title">Photo Edit Instruction (नेपाली / हिन्दी / English)</div>
-        <textarea id="photoEditInput" rows="2" placeholder="जस्तै: यो क्यारेक्टरलाई कालो चस्मा र सुनको मुकुट लगाइदेउ / ब्याकग्राउन्ड यमलोकको 3D महल बनाइदेउ"></textarea>
-        <button class="secondary-btn" id="editPhotoBtn" type="button">✨ Edit / Generate Photo</button>
-      </div>
-
-      <div class="edited-result-wrap" id="editedResultWrap">
-        <div class="box-label">Edited / Generated Photo</div>
-        <img id="editedResultImg" alt="Edited output" />
-        <div class="edited-actions">
-          <a id="downloadEditedBtn" download="dhamaka-3d-edit.png">⬇️ Download</a>
-          <button type="button" id="useAsRefBtn">➕ Use in Scene</button>
+        <div class="card" id="apiCard">
+          <div class="section-label">Gemini API Key &amp; Security</div>
+          <p class="hint-text">तपाईंको API Key यो डिभाइसको ब्राउजरमा मात्र सुरक्षित रहन्छ। काम सकेपछि <strong>Forget</strong> थिचेर मेटाउन सक्नुहुन्छ।</p>
+          <div class="api-row">
+            <input type="password" id="apiKeyInput" placeholder="Paste Gemini API Key (AIza...)" autocomplete="off" />
+            <button class="small-btn" id="saveKeyBtn" type="button">Save</button>
+            <button class="small-btn danger-btn" id="forgetKeyBtn" type="button">Forget</button>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="section-label">Scene Idea or Question (नेपाली • हिन्दी • English)</div>
-      <textarea id="premiseInput" rows="3" placeholder="नेपाली, हिन्दी वा English मा लेख्नुहोस् (जस्तै: यो फोटो हेरेर भिलेनको आइडिया र डाइलग बनाइदेउ / यमलोकमा रमाइलो सिन बनाउ)"></textarea>
-    </div>
-
-    <button class="generate-btn" id="generateBtn">Generate Scene &amp; Script</button>
-    <div class="status-msg" id="statusMsg"></div>
-
-    <div class="card output-card" id="outputCard">
-      <div class="output-header">
-        <span class="meta-badge" id="metaBadge">9:16 | नेपाली | 30s</span>
-        <div class="output-actions">
-          <button class="icon-btn" id="copyBtn">📋 Copy All</button>
-          <button class="icon-btn" id="regenBtn">↻ Regenerate</button>
+        <div class="card">
+          <div class="section-label">Select Characters</div>
+          <div class="chips-wrap" id="characterChips"></div>
+          <div class="api-row">
+            <input type="text" id="customCharInput" placeholder="Add custom character (e.g. Golu, Inspector Chulbul)" maxlength="40" />
+            <button class="small-btn" id="addCharBtn" type="button">+ Add</button>
+          </div>
         </div>
-      </div>
 
-      <div>
-        <div class="box-label">Visual, Character &amp; Framing Prompt</div>
-        <div class="output-box" id="visualOutput"></div>
-      </div>
+        <div class="card">
+          <div class="section-label">Scene &amp; Language Controls</div>
 
-      <div>
-        <div class="box-label">Scene-by-Scene Breakdown &amp; Dialogue</div>
-        <div class="output-box" id="scriptOutput"></div>
+          <div class="control-group">
+            <div class="control-title">Mood</div>
+            <div class="segment-row" data-group="mood">
+              <button class="seg-btn active" data-val="Comedy">Comedy</button>
+              <button class="seg-btn" data-val="Action">Action</button>
+              <button class="seg-btn" data-val="Suspense">Suspense</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-title">Dialogue Language (सबै भाषा सपोर्ट)</div>
+            <div class="segment-row" data-group="language">
+              <button class="seg-btn active" data-val="Any Language (Auto)">All Languages</button>
+              <button class="seg-btn" data-val="हिन्दी">हिन्दी</button>
+              <button class="seg-btn" data-val="नेपाली">नेपाली</button>
+              <button class="seg-btn" data-val="English">English</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-title">Format (Aspect Ratio)</div>
+            <div class="segment-row" data-group="ratio">
+              <button class="seg-btn active" data-val="9:16">9:16 Shorts / Reels</button>
+              <button class="seg-btn" data-val="16:9">16:9</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-title">Target Length</div>
+            <div class="segment-row" data-group="length">
+              <button class="seg-btn" data-val="15s">15s</button>
+              <button class="seg-btn active" data-val="30s">30s</button>
+              <button class="seg-btn" data-val="60s">60s</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">Upload Photos &amp; AI Photo Edit (25 credits)</div>
+          <p class="hint-text">फोटो अपलोड गरेर जुनसुकै भाषामा निर्देशन लेखी फोटो एडिट गर्नुहोस् (अधिकतम ६ फोटो, प्रति फोटो ५ MB सम्म)।</p>
+          <div class="upload-area">
+            <label for="imageInput" class="upload-btn-label">📷 Choose Photos</label>
+            <input type="file" id="imageInput" accept="image/*" multiple />
+          </div>
+          <div class="preview-grid" id="previewGrid"></div>
+
+          <div class="edit-photo-box">
+            <div class="control-title">Photo Edit Instruction (Any Language)</div>
+            <textarea id="photoEditInput" rows="2" placeholder="जुनसुकै भाषामा लेख्नुहोस् — जस्तै: चस्मा र सुनको मुकुट लगाइदेउ / यमलोकको 3D दृश्य बनाइदेउ"></textarea>
+            <button class="secondary-btn" id="editPhotoBtn" type="button">✨ Edit / Generate Photo (-25 credits)</button>
+          </div>
+
+          <div class="edited-result-wrap" id="editedResultWrap">
+            <div class="box-label">Edited / Generated Photo</div>
+            <img id="editedResultImg" alt="Edited output" />
+            <div class="edited-actions">
+              <a id="downloadEditedBtn" download="dhamaka-ai-edit.png">⬇️ Download</a>
+              <button type="button" id="useAsRefBtn">➕ Use in Scene</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">Scene Idea &amp; Script (10 credits)</div>
+          <textarea id="premiseInput" rows="3" placeholder="कुनै पनि भाषामा सिन आइडिया वा प्रश्न लेख्नुहोस्..."></textarea>
+          <button class="generate-btn" id="generateBtn" type="button">Generate Scene &amp; Script (-10 credits)</button>
+        </div>
+
+        <div class="card output-card" id="outputCard">
+          <div class="output-header">
+            <span class="meta-badge" id="metaBadge">9:16 | All Languages | 30s</span>
+            <div class="output-actions">
+              <button class="icon-btn" id="copyBtn" type="button">📋 Copy All</button>
+              <button class="icon-btn" id="regenBtn" type="button">↻ Regenerate (-10)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="box-label">Visual, Character &amp; Framing Prompt</div>
+            <div class="output-box" id="visualOutput"></div>
+          </div>
+
+          <div>
+            <div class="box-label">Scene-by-Scene Breakdown &amp; Dialogue</div>
+            <div class="output-box" id="scriptOutput"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label">Ask AI Anything — All Languages (5 credits)</div>
+          <p class="hint-text">जेमिनी जस्तै जुनसुकै विषयमा जुनसुकै भाषामा सोध्नुहोस्—त्यही भाषामा उत्तर पाउनुहुनेछ।</p>
+          <label class="inline-check">
+            <input type="checkbox" id="attachPhotosToChat" />
+            <span>अपलोड गरिएका फोटो पनि च्याटमा पठाउने</span>
+          </label>
+          <div class="chat-log" id="chatLog">
+            <div class="chat-msg ai">नमस्ते! DHAMAKA.AI मा स्वागत छ। तपाईं जुनसुकै भाषामा जुनसुकै कुरा सोध्न सक्नुहुन्छ!</div>
+          </div>
+          <div class="api-row">
+            <input type="text" id="chatInput" placeholder="Ask anything in any language..." />
+            <button class="small-btn" id="sendChatBtn" type="button">Send (-5)</button>
+          </div>
+        </div>
+
+        <div class="status-msg" id="statusMsg"></div>
       </div>
     </div>
   </div>
 
   <script>
+    const DAILY_CREDITS = 500;
+    const COST_CHAT = 5;
+    const COST_SCENE = 10;
+    const COST_PHOTO = 25;
+    const MAX_IMAGES = 6;
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+    const IMAGE_MODELS = ["gemini-2.5-flash-image", "gemini-2.5-flash-preview-image"];
+
     const defaultCharacters = [
       "नाग",
       "नागिन",
@@ -567,20 +875,31 @@
     let selectedCharacters = new Set(["यमराज", "चित्रगुप्त"]);
     let uploadedImages = [];
     let lastEditedImage = null;
+    let chatHistory = [];
 
     const state = {
       mood: "Comedy",
-      language: "नेपाली",
+      language: "Any Language (Auto)",
       ratio: "9:16",
       length: "30s"
     };
 
+    const sideProfile = document.getElementById("sideProfile");
+    const sideBackdrop = document.getElementById("sideBackdrop");
+    const sideAvatar = document.getElementById("sideAvatar");
+    const sideProfileName = document.getElementById("sideProfileName");
+    const sideNameInput = document.getElementById("sideNameInput");
+    const sideCreditText = document.getElementById("sideCreditText");
+    const sideCreditBreakdown = document.getElementById("sideCreditBreakdown");
+    const sideCreditMeter = document.getElementById("sideCreditMeter");
+    const topCreditsPill = document.getElementById("topCreditsPill");
     const chipsContainer = document.getElementById("characterChips");
     const apiKeyInput = document.getElementById("apiKeyInput");
     const apiCard = document.getElementById("apiCard");
     const statusMsg = document.getElementById("statusMsg");
     const generateBtn = document.getElementById("generateBtn");
     const editPhotoBtn = document.getElementById("editPhotoBtn");
+    const sendChatBtn = document.getElementById("sendChatBtn");
     const outputCard = document.getElementById("outputCard");
     const visualOutput = document.getElementById("visualOutput");
     const scriptOutput = document.getElementById("scriptOutput");
@@ -590,6 +909,91 @@
     const editedResultWrap = document.getElementById("editedResultWrap");
     const editedResultImg = document.getElementById("editedResultImg");
     const downloadEditedBtn = document.getElementById("downloadEditedBtn");
+    const chatLog = document.getElementById("chatLog");
+    const attachPhotosToChat = document.getElementById("attachPhotosToChat");
+
+    function openSideProfile() {
+      sideProfile.classList.add("open");
+      sideBackdrop.classList.add("open");
+    }
+
+    function closeSideProfile() {
+      sideProfile.classList.remove("open");
+      sideBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("openProfileBtn").addEventListener("click", openSideProfile);
+    document.getElementById("sideCloseBtn").addEventListener("click", closeSideProfile);
+    sideBackdrop.addEventListener("click", closeSideProfile);
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function loadCredits() {
+      const raw = JSON.parse(localStorage.getItem("dhamaka_credits_state") || "null");
+      const today = todayKey();
+      if (!raw || raw.date !== today) {
+        const fresh = { date: today, credits: DAILY_CREDITS };
+        localStorage.setItem("dhamaka_credits_state", JSON.stringify(fresh));
+        return fresh.credits;
+      }
+      return Number(raw.credits) || 0;
+    }
+
+    let currentCredits = loadCredits();
+
+    function syncCreditsUI() {
+      currentCredits = Math.max(0, Math.min(DAILY_CREDITS, currentCredits));
+      localStorage.setItem("dhamaka_credits_state", JSON.stringify({ date: todayKey(), credits: currentCredits }));
+      const used = DAILY_CREDITS - currentCredits;
+      sideCreditText.textContent = `${currentCredits} / ${DAILY_CREDITS} Daily Credits`;
+      topCreditsPill.textContent = `⚡ ${currentCredits} / ${DAILY_CREDITS}`;
+      sideCreditMeter.style.width = `${(currentCredits / DAILY_CREDITS) * 100}%`;
+      sideCreditBreakdown.innerHTML =
+        `हरेक दिन 500 क्रेडिट (Used: ${used})<br />` +
+        `• AI Chat: 5 credits<br />` +
+        `• Script / Scene: 10 credits<br />` +
+        `• Photo Edit: 25 credits`;
+    }
+
+    function spendCredits(cost) {
+      currentCredits = loadCredits();
+      if (currentCredits < cost) {
+        showStatus(`आजको क्रेडिट पुगेन (बाँकी: ${currentCredits}, आवश्यक: ${cost})। भोलि स्वतः ${DAILY_CREDITS} क्रेडिट रिसेट हुन्छ।`);
+        syncCreditsUI();
+        return false;
+      }
+      currentCredits -= cost;
+      syncCreditsUI();
+      return true;
+    }
+
+    function showStatus(msg, isSuccess = false) {
+      statusMsg.style.color = isSuccess ? "var(--success)" : "var(--danger)";
+      statusMsg.textContent = msg;
+    }
+
+    function computeInitials(name) {
+      const parts = String(name || "CB").trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "CB";
+      return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+    }
+
+    function loadProfile() {
+      const savedName = localStorage.getItem("dhamaka_profile_name") || "Chandra Shikhar Bhatt";
+      sideProfileName.textContent = savedName;
+      sideNameInput.value = savedName;
+      sideAvatar.textContent = computeInitials(savedName);
+    }
+
+    document.getElementById("sideSaveNameBtn").addEventListener("click", () => {
+      const cleaned = sideNameInput.value.trim().replace(/[<>]/g, "") || "Chandra Shikhar Bhatt";
+      localStorage.setItem("dhamaka_profile_name", cleaned);
+      loadProfile();
+      showStatus("प्रोफाइल नाम अपडेट भयो।", true);
+    });
 
     const savedKey = localStorage.getItem("dhamaka_gemini_key");
     if (savedKey) {
@@ -604,16 +1008,30 @@
     document.getElementById("saveKeyBtn").addEventListener("click", () => {
       const val = apiKeyInput.value.trim();
       if (!val) {
-        statusMsg.style.color = "#ff8a80";
-        statusMsg.textContent = "कृपया पहिले Gemini API Key पेस्ट गर्नुहोस्।";
+        showStatus("कृपया पहिले Gemini API Key पेस्ट गर्नुहोस्।");
         return;
       }
       localStorage.setItem("dhamaka_gemini_key", val);
       apiCard.style.display = "none";
-      statusMsg.style.color = "#81c784";
-      statusMsg.textContent = "API Key सुरक्षित रूपमा सेभ भयो!";
-      setTimeout(() => (statusMsg.textContent = ""), 2500);
+      showStatus("API Key डिभाइसमा सेभ भयो!", true);
     });
+
+    document.getElementById("forgetKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem("dhamaka_gemini_key");
+      apiKeyInput.value = "";
+      apiCard.style.display = "flex";
+      showStatus("API Key डिभाइसबाट हटाइयो।", true);
+    });
+
+    function getApiKey() {
+      const key = (localStorage.getItem("dhamaka_gemini_key") || apiKeyInput.value || "").trim();
+      if (!key) {
+        apiCard.style.display = "flex";
+        showStatus("पहिले माथि आफ्नो Gemini API Key हालेर Save गर्नुहोस्।");
+        return null;
+      }
+      return key;
+    }
 
     function renderChips() {
       chipsContainer.innerHTML = "";
@@ -635,7 +1053,7 @@
 
     document.getElementById("addCharBtn").addEventListener("click", () => {
       const input = document.getElementById("customCharInput");
-      const name = input.value.trim();
+      const name = input.value.trim().replace(/[<>]/g, "");
       if (!name) return;
       if (!characters.includes(name)) {
         characters.push(name);
@@ -670,7 +1088,6 @@
         delBtn.className = "remove-img-btn";
         delBtn.type = "button";
         delBtn.textContent = "✕";
-        delBtn.title = "Remove photo";
         delBtn.addEventListener("click", () => {
           uploadedImages.splice(index, 1);
           renderImagePreviews();
@@ -686,8 +1103,8 @@
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
-          const dataUrl = reader.result;
-          const base64 = String(dataUrl).split(",")[1] || "";
+          const dataUrl = String(reader.result || "");
+          const base64 = dataUrl.split(",")[1] || "";
           resolve({
             mimeType: file.type || "image/jpeg",
             base64,
@@ -703,7 +1120,14 @@
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       for (const file of files) {
-        if (uploadedImages.length >= 6) break;
+        if (uploadedImages.length >= MAX_IMAGES) {
+          showStatus(`अधिकतम ${MAX_IMAGES} वटा फोटो मात्र राख्न मिल्छ।`);
+          break;
+        }
+        if (!file.type.startsWith("image/") || file.size > MAX_FILE_BYTES) {
+          showStatus("कृपया ५ MB भन्दा सानो मान्य इमेज फाइल मात्र छान्नुहोस्।");
+          continue;
+        }
         const processed = await fileToBase64(file);
         uploadedImages.push(processed);
       }
@@ -713,52 +1137,90 @@
 
     document.getElementById("useAsRefBtn").addEventListener("click", () => {
       if (!lastEditedImage) return;
-      if (uploadedImages.length >= 6) {
+      if (uploadedImages.length >= MAX_IMAGES) {
         uploadedImages.shift();
       }
       uploadedImages.push({ ...lastEditedImage });
       renderImagePreviews();
-      statusMsg.style.color = "#81c784";
-      statusMsg.textContent = "एडिट गरिएको फोटो सिन रेफरेन्समा थपियो!";
-      setTimeout(() => (statusMsg.textContent = ""), 2500);
+      showStatus("एडिट गरिएको फोटो सिन रेफरेन्समा थपियो!", true);
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       selectedCharacters.clear();
       uploadedImages = [];
       lastEditedImage = null;
+      chatHistory = [];
       renderImagePreviews();
       editedResultWrap.classList.remove("visible");
       document.getElementById("photoEditInput").value = "";
       document.getElementById("premiseInput").value = "";
+      document.getElementById("chatInput").value = "";
       outputCard.classList.remove("visible");
-      statusMsg.textContent = "";
+      currentCredits = DAILY_CREDITS;
+      syncCreditsUI();
+      chatLog.innerHTML = "";
+      const welcome = document.createElement("div");
+      welcome.className = "chat-msg ai";
+      welcome.textContent = "सेसन र दैनिक 500 क्रेडिट रिसेट भयो। जुनसुकै भाषामा सोध्नुहोस्!";
+      chatLog.appendChild(welcome);
+      showStatus("सबै रिसेट भयो र 500 क्रेडिट उपलब्ध गरियो।", true);
       renderChips();
     });
 
-    async function editOrGeneratePhoto() {
-      const apiKey = localStorage.getItem("dhamaka_gemini_key") || apiKeyInput.value.trim();
-      if (!apiKey) {
-        apiCard.style.display = "flex";
-        statusMsg.style.color = "#ff8a80";
-        statusMsg.textContent = "पहिले माथि आफ्नो Gemini API Key हालेर Save गर्नुहोस्।";
-        return;
+    function appendChatBubble(role, text) {
+      const bubble = document.createElement("div");
+      bubble.className = `chat-msg ${role}`;
+      bubble.textContent = text;
+      chatLog.appendChild(bubble);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    async function callImageModel(apiKey, modelName, parts) {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              responseModalities: ["TEXT", "IMAGE"]
+            }
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error?.message || `Request failed for ${modelName}`);
       }
+      const respParts = data.candidates?.[0]?.content?.parts || [];
+      const imgPart = respParts.find((p) => p.inlineData && p.inlineData.data);
+      if (!imgPart) {
+        const textFallback = respParts.find((p) => p.text)?.text;
+        throw new Error(textFallback || "यो अनुरोधबाट इमेज फिर्ता आएन।");
+      }
+      return {
+        mime: imgPart.inlineData.mimeType || "image/png",
+        base64: imgPart.inlineData.data
+      };
+    }
+
+    async function editOrGeneratePhoto() {
+      const apiKey = getApiKey();
+      if (!apiKey) return;
 
       const editPrompt = document.getElementById("photoEditInput").value.trim();
       if (!editPrompt) {
-        statusMsg.style.color = "#ff8a80";
-        statusMsg.textContent = "फोटो के एडिट गर्ने वा कस्तो बनाउने भनेर निर्देशन लेख्नुहोस्।";
+        showStatus("फोटो के एडिट गर्ने वा कस्तो बनाउने भनेर निर्देशन लेख्नुहोस्।");
         return;
       }
 
-      const cast = selectedCharacters.size > 0
-        ? Array.from(selectedCharacters).join(", ")
-        : "";
+      if (!spendCredits(COST_PHOTO)) return;
 
+      const cast = selectedCharacters.size > 0 ? Array.from(selectedCharacters).join(", ") : "";
       const fullPrompt = uploadedImages.length > 0
-        ? `Edit the provided reference photo(s) strictly following this instruction (may be in Nepali, Hindi, or English): "${editPrompt}". Keep character identity consistent (${cast || "same subject"}), Pixar-style 3D animated quality, ${state.ratio} aspect ratio.`
-        : `Generate a Pixar-style 3D animated character/scene image in ${state.ratio} aspect ratio based on: "${editPrompt}". Characters context: ${cast || "3D cartoon characters"}.`;
+        ? `Edit the provided reference photo(s) strictly following this instruction written in any language: "${editPrompt}". Keep character identity consistent (${cast || "same subject"}), Pixar-style 3D animated quality, ${state.ratio} aspect ratio.`
+        : `Generate a Pixar-style 3D animated image in ${state.ratio} aspect ratio based on this instruction in any language: "${editPrompt}". Characters context: ${cast || "3D cartoon characters"}.`;
 
       const parts = [{ text: fullPrompt }];
       for (const img of uploadedImages) {
@@ -772,61 +1234,44 @@
 
       editPhotoBtn.disabled = true;
       editPhotoBtn.textContent = "✨ Editing / Generating photo...";
-      statusMsg.textContent = "";
+      showStatus("");
 
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: {
-                responseModalities: ["TEXT", "IMAGE"]
-              }
-            })
+        let imgResult = null;
+        let lastErr = null;
+        for (const modelName of IMAGE_MODELS) {
+          try {
+            imgResult = await callImageModel(apiKey, modelName, parts);
+            break;
+          } catch (err) {
+            lastErr = err;
           }
-        );
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error?.message || "Image Edit API Request Failed");
+        }
+        if (!imgResult) {
+          throw lastErr || new Error("इमेज जेनेरेट हुन सकेन।");
         }
 
-        const respParts = data.candidates?.[0]?.content?.parts || [];
-        const imgPart = respParts.find((p) => p.inlineData && p.inlineData.data);
-        if (!imgPart) {
-          const textFallback = respParts.find((p) => p.text)?.text;
-          throw new Error(textFallback || "यो अनुरोधबाट इमेज फिर्ता आएन। कृपया अलि प्रस्ट निर्देशन लेखेर फेरि प्रयास गर्नुहोस्।");
-        }
-
-        const mime = imgPart.inlineData.mimeType || "image/png";
-        const base64 = imgPart.inlineData.data;
-        const dataUrl = `data:${mime};base64,${base64}`;
-
-        lastEditedImage = { mimeType: mime, base64, dataUrl };
+        const dataUrl = `data:${imgResult.mime};base64,${imgResult.base64}`;
+        lastEditedImage = { mimeType: imgResult.mime, base64: imgResult.base64, dataUrl };
         editedResultImg.src = dataUrl;
         downloadEditedBtn.href = dataUrl;
         editedResultWrap.classList.add("visible");
         editedResultWrap.scrollIntoView({ behavior: "smooth" });
       } catch (err) {
-        statusMsg.style.color = "#ff8a80";
-        statusMsg.textContent = "फोटो एडिट त्रुटि: " + err.message;
+        currentCredits += COST_PHOTO;
+        syncCreditsUI();
+        showStatus("फोटो एडिट त्रुटि: " + err.message);
       } finally {
         editPhotoBtn.disabled = false;
-        editPhotoBtn.textContent = "✨ Edit / Generate Photo";
+        editPhotoBtn.textContent = "✨ Edit / Generate Photo (-25 credits)";
       }
     }
 
     async function generateScene() {
-      const apiKey = localStorage.getItem("dhamaka_gemini_key") || apiKeyInput.value.trim();
-      if (!apiKey) {
-        apiCard.style.display = "flex";
-        statusMsg.style.color = "#ff8a80";
-        statusMsg.textContent = "पहिले माथि आफ्नो Gemini API Key हालेर Save गर्नुहोस्।";
-        return;
-      }
+      const apiKey = getApiKey();
+      if (!apiKey) return;
+
+      if (!spendCredits(COST_SCENE)) return;
 
       const cast = selectedCharacters.size > 0
         ? Array.from(selectedCharacters).join(", ")
@@ -836,17 +1281,21 @@
           ? "Analyze the uploaded photo(s) and create a matching 3D short scene, character/villain concept, visual prompt, and dialogues."
           : "Create a funny, engaging short scene.");
 
-      const instructionText = `You are a multilingual (Nepali, Hindi, English) Pixar-style 3D animated short-video director, character/villain designer, and scriptwriter for YouTube Shorts and Reels.
-Understand the user's request whether written in Nepali, Hindi, or English, and inspect any attached reference images carefully to match or build upon their look, mood, or villain/character concept.
+      const langRule = state.language.startsWith("Any Language")
+        ? "Detect the language of the user's prompt (any language worldwide) and write dialogues and explanations in that exact language."
+        : `Write dialogues in ${state.language}, while understanding user input in any language.`;
+
+      const instructionText = `You are a multilingual Pixar-style 3D animated short-video director, character/villain designer, and scriptwriter for YouTube Shorts and Reels.
+${langRule}
 
 Create a ${state.length} ${state.mood} scene in ${state.ratio} framing.
 Selected Characters: ${cast}
-Target Dialogue Language: ${state.language}
+Language Setting: ${state.language}
 User Request / Idea: ${userPrompt}
 
 Return ONLY valid JSON with two string fields:
-1. "visual_prompt": A vivid, ready-to-use 3D Pixar-inspired visual, character/villain design, and camera framing prompt describing the characters/villains, expressions, lighting, setting, and ${state.ratio} composition (incorporating details from any uploaded images).
-2. "script": A punchy scene-by-scene breakdown (Scene 1, Scene 2, Scene 3) with brief camera/action cues and sharp, natural ${state.language} dialogues.`;
+1. "visual_prompt": Vivid 3D Pixar-inspired visual, character/villain design, lighting, setting, and ${state.ratio} framing prompt.
+2. "script": Punchy scene-by-scene breakdown (Scene 1, Scene 2, Scene 3) with action cues and natural dialogues.`;
 
       const parts = [{ text: instructionText }];
       for (const img of uploadedImages) {
@@ -859,8 +1308,8 @@ Return ONLY valid JSON with two string fields:
       }
 
       generateBtn.disabled = true;
-      generateBtn.textContent = uploadedImages.length > 0 ? "Analyzing photos & generating..." : "Generating scene...";
-      statusMsg.textContent = "";
+      generateBtn.textContent = "Generating scene...";
+      showStatus("");
 
       try {
         const res = await fetch(
@@ -889,17 +1338,102 @@ Return ONLY valid JSON with two string fields:
         outputCard.classList.add("visible");
         outputCard.scrollIntoView({ behavior: "smooth" });
       } catch (err) {
-        statusMsg.style.color = "#ff8a80";
-        statusMsg.textContent = "त्रुटि: " + err.message;
+        currentCredits += COST_SCENE;
+        syncCreditsUI();
+        showStatus("त्रुटि: " + err.message);
       } finally {
         generateBtn.disabled = false;
-        generateBtn.textContent = "Generate Scene & Script";
+        generateBtn.textContent = "Generate Scene & Script (-10 credits)";
+      }
+    }
+
+    async function sendChatMessage() {
+      const apiKey = getApiKey();
+      if (!apiKey) return;
+
+      const chatInput = document.getElementById("chatInput");
+      const question = chatInput.value.trim();
+      if (!question) return;
+
+      if (!spendCredits(COST_CHAT)) return;
+
+      chatInput.value = "";
+      appendChatBubble("user", question);
+      chatHistory.push({ role: "user", text: question });
+      if (chatHistory.length > 10) {
+        chatHistory = chatHistory.slice(-10);
+      }
+
+      const langDirective = state.language.startsWith("Any Language")
+        ? "Understand whatever language the user writes in and reply naturally in that exact same language."
+        : `Understand the user's input in any language, and reply primarily in ${state.language} (unless the user explicitly asks for another language).`;
+
+      const historyText = chatHistory
+        .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.text}`)
+        .join("\n");
+
+      const prompt = `You are a helpful, friendly AI assistant inside DHAMAKA.AI.
+${langDirective}
+Answer any question clearly and helpfully.
+
+Conversation so far:
+${historyText}`;
+
+      const parts = [{ text: prompt }];
+      if (attachPhotosToChat.checked) {
+        for (const img of uploadedImages) {
+          parts.push({
+            inlineData: {
+              mimeType: img.mimeType,
+              data: img.base64
+            }
+          });
+        }
+      }
+
+      sendChatBtn.disabled = true;
+      showStatus("");
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts }]
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || "Chat API Request Failed");
+        }
+
+        const answer = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "उत्तर प्राप्त भएन।";
+        appendChatBubble("ai", answer);
+        chatHistory.push({ role: "ai", text: answer });
+      } catch (err) {
+        currentCredits += COST_CHAT;
+        syncCreditsUI();
+        showStatus("च्याट त्रुटि: " + err.message);
+      } finally {
+        sendChatBtn.disabled = false;
       }
     }
 
     editPhotoBtn.addEventListener("click", editOrGeneratePhoto);
     generateBtn.addEventListener("click", generateScene);
     document.getElementById("regenBtn").addEventListener("click", generateScene);
+    sendChatBtn.addEventListener("click", sendChatMessage);
+
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChatMessage();
+      }
+    });
 
     document.getElementById("copyBtn").addEventListener("click", () => {
       const fullText = `VISUAL PROMPT:\n${visualOutput.textContent}\n\nSCRIPT & DIALOGUE:\n${scriptOutput.textContent}`;
@@ -909,6 +1443,8 @@ Return ONLY valid JSON with two string fields:
       setTimeout(() => (btn.textContent = "📋 Copy All"), 2000);
     });
 
+    loadProfile();
+    syncCreditsUI();
     renderChips();
   </script>
 </body>
