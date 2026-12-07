@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>DHAMAKA.AI - Your personal</title>
   <style>
     :root {
@@ -27,13 +27,14 @@
       position: sticky; top: 0; z-index: 30;
     }
     .icon-circle {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      font-size: 1.05rem; font-weight: 700; cursor: pointer;
+      font-size: 1.02rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
       transition: background 0.15s, border-color 0.15s;
     }
     .icon-circle:hover { background: var(--surface-2); border-color: #4a4d51; }
+    .icon-circle img { width: 100%; height: 100%; object-fit: cover; }
     .mini-pill {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
       border-radius: 999px; padding: 7px 13px; font-size: 0.8rem; font-weight: 600;
@@ -49,11 +50,16 @@
     }
     .btn:hover { background: #37393c; border-color: #4f5256; }
     .btn-danger { background: rgba(242, 139, 130, 0.14); color: var(--danger); border-color: rgba(242, 139, 130, 0.35); }
-    .btn-primary {
-      background: var(--primary); color: #0b1426;
-      border: none; border-radius: 999px; padding: 11px 28px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    .btn-start-big {
+      background: linear-gradient(145deg, #a8c7fa, #669df6);
+      color: #0b1426;
+      border: none; border-radius: 999px; padding: 16px 48px;
+      font-weight: 900; font-size: 1.32rem; letter-spacing: 0.4px; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(102, 157, 246, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.14s, filter 0.15s;
     }
-    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-start-big:hover { filter: brightness(1.05); }
+    .btn-start-big:active { transform: translateY(2px); }
 
     .drawer {
       display: none; position: fixed; top: 58px; bottom: 0; width: 320px; max-width: 90vw;
@@ -66,7 +72,7 @@
     .right-drawer { right: 10px; }
 
     .container-main {
-      max-width: 780px; margin: 0 auto; padding: 16px 14px 136px;
+      max-width: 780px; margin: 0 auto; padding: 20px 14px 144px;
       display: flex; flex-direction: column; gap: 14px;
     }
 
@@ -96,9 +102,34 @@
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
+    .home-3d-stage {
+      background: radial-gradient(circle at 50% 25%, rgba(138, 180, 248, 0.14), var(--surface) 70%);
+      border: 1px solid var(--border); border-radius: 28px;
+      min-height: 64vh; padding: 36px 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 28px;
+      text-align: center;
+    }
+    .brand-3d-title {
+      font-size: 2.25rem; font-weight: 900; letter-spacing: 0.6px;
+      background: linear-gradient(180deg, #ffffff 0%, #8ab4f8 55%, #4285f4 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 14px rgba(66, 133, 244, 0.35));
+    }
+    .logo-3d-orb {
+      width: 152px; height: 152px; border-radius: 50%; overflow: hidden;
+      background: linear-gradient(145deg, #2b303a, #17191e);
+      border: 3px solid rgba(138, 180, 248, 0.55);
+      color: var(--text); display: flex; align-items: center; justify-content: center;
+      font-size: 2.6rem; font-weight: 900;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(138, 180, 248, 0.22),
+        inset 0 4px 10px rgba(255, 255, 255, 0.22);
+      transform: perspective(600px) rotateX(6deg);
+    }
+    .logo-3d-orb img { width: 100%; height: 100%; object-fit: cover; }
+
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .hero { text-align: center; padding: 28px 16px; background: var(--surface); }
-    .title { font-size: 2rem; font-weight: 700; color: var(--primary); letter-spacing: -0.3px; }
     .muted { color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
     .ref-code-box {
       background: var(--bg); border: 1px dashed var(--border); border-radius: 14px;
@@ -133,10 +164,11 @@
     .voice-bar.show { display: flex; }
 
     .dock {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to top, var(--bg) 74%, transparent);
-      padding: 10px 12px 14px; z-index: 35;
+      display: none; position: fixed; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, var(--bg) 78%, transparent);
+      padding: 10px 12px 14px; z-index: 35; will-change: transform;
     }
+    .dock.active-chat { display: block; }
     .dock-inner { max-width: 760px; margin: 0 auto; position: relative; }
     .plus-menu {
       display: none; position: absolute; bottom: 64px; left: 0; background: var(--surface-2);
@@ -178,7 +210,7 @@
     </div>
 
     <div style="display:flex; align-items:center; gap:8px;">
-      <span class="mini-pill" id="coinBadge">⚡ 300 Coins</span>
+      <span class="mini-pill" id="coinBadge" style="display:none;">⚡ 300 Coins</span>
       <button class="icon-circle" type="button" id="profileToggleBtn" title="Profile &amp; Settings">👤</button>
     </div>
   </div>
@@ -280,23 +312,19 @@
 
     <div class="panel-title" id="contactSectionTitle" style="display:none;">Settings • Contact Us</div>
     <div class="box" id="contactSectionBox" style="display:none;">
-      <p class="muted"><strong>DHAMAKA.AI Support</strong> • Email / Phone मार्फत सन्देश पठाउनुहोस्।</p>
+      <p class="muted"><strong>DHAMAKA.AI Support</strong> • सन्देश पठाउनुहोस्।</p>
       <input type="text" id="contactSenderInput" placeholder="तपाईंको नाम वा इमेल/फोन" />
       <textarea id="contactMsgInput" rows="3" placeholder="तपाईंको म्यासेज वा समस्या लेख्नुहोस्..."></textarea>
       <button class="btn" type="button" id="sendContactBtn">✉️ Send Contact Message</button>
     </div>
   </aside>
 
-  <main class="container-main">
-    <div class="card hero" id="homeCard">
-      <div class="title">DHAMAKA.AI</div>
-      <div><strong>Your personal</strong></div>
-      <p class="muted">छिटो च्याट • भ्वाइस कमाण्ड • फोटो एडिट / भिडियो / फाइल्स • रेफरल • 10s 3D भिडियो</p>
-      <div class="ref-code-box" id="homeRefLine">Referral Code: DHAMAKA-CSB • Referral Balance: 0.00</div>
-      <div style="margin-top: 14px;">
-        <button class="btn-primary" type="button" id="startBtn">✦ Start</button>
-      </div>
-    </div>
+  <main class="container-main" id="mainContainer">
+    <section class="home-3d-stage" id="homeCard">
+      <div class="brand-3d-title">DHAMAKA.AI</div>
+      <div class="logo-3d-orb" id="homeLogoOrb">DH</div>
+      <button class="btn-start-big" type="button" id="startBtn">✦ Start</button>
+    </section>
 
     <div class="card" id="apiCard" style="display:none;">
       <strong>Gemini API Key सेट गर्नुहोस्</strong>
@@ -314,7 +342,7 @@
     <div class="status" id="statusBox"></div>
   </main>
 
-  <div class="dock">
+  <div class="dock" id="chatDock">
     <div class="dock-inner">
       <div class="plus-menu" id="plusMenu">
         <button class="btn" type="button" id="camBtn">📸 क्यामेरा (Camera)</button>
@@ -331,7 +359,7 @@
       <div class="att-strip" id="attStrip"></div>
 
       <div class="voice-bar" id="voiceBar">
-        <span id="voiceStatus">🎙️ सुन्दैछु... बोल्नुहोस्</span>
+        <span id="voiceStatus">🎙️ लामो भ्वाइस सुन्दैछु... बोल्नुहोस्</span>
         <button class="btn" type="button" id="stopVoiceBtn">✓ Done</button>
       </div>
 
@@ -345,24 +373,24 @@
   </div>
 
   <script>
-    let coins = Number(localStorage.getItem("dhamaka_coins_v9") || 300);
-    let creatorBalance = Number(localStorage.getItem("dhamaka_creator_v9") || 0);
-    let withdrawableBalance = Number(localStorage.getItem("dhamaka_withdraw_v9") || 0);
-    let refCount = Number(localStorage.getItem("dhamaka_ref_count_v9") || 0);
-    let refBonus = Number(localStorage.getItem("dhamaka_ref_bonus_v9") || 0);
-    let instBonus = Number(localStorage.getItem("dhamaka_inst_bonus_v9") || 0);
-    let activeRefCode = localStorage.getItem("dhamaka_active_ref_v9") || "";
+    let coins = Number(localStorage.getItem("dhamaka_coins_v12") || 300);
+    let creatorBalance = Number(localStorage.getItem("dhamaka_creator_v12") || 0);
+    let withdrawableBalance = Number(localStorage.getItem("dhamaka_withdraw_v12") || 0);
+    let refCount = Number(localStorage.getItem("dhamaka_ref_count_v12") || 0);
+    let refBonus = Number(localStorage.getItem("dhamaka_ref_bonus_v12") || 0);
+    let instBonus = Number(localStorage.getItem("dhamaka_inst_bonus_v12") || 0);
+    let activeRefCode = localStorage.getItem("dhamaka_active_ref_v12") || "";
     let chats = [];
     let activeChatId = "";
     let attachments = [];
-    let lightMode = localStorage.getItem("dhamaka_light_v9") === "1";
+    let lightMode = localStorage.getItem("dhamaka_light_v12") === "1";
 
-    try { chats = JSON.parse(localStorage.getItem("dhamaka_chats_v9") || "[]"); } catch (_) { chats = []; }
+    try { chats = JSON.parse(localStorage.getItem("dhamaka_chats_v12") || "[]"); } catch (_) { chats = []; }
     if (!Array.isArray(chats) || !chats.length) {
       activeChatId = "c_" + Date.now();
       chats = [{ id: activeChatId, title: "नयाँ च्याट", messages: [] }];
     } else {
-      activeChatId = localStorage.getItem("dhamaka_active_chat_v9") || chats[0].id;
+      activeChatId = localStorage.getItem("dhamaka_active_chat_v12") || chats[0].id;
     }
 
     const leftDrawer = document.getElementById("leftDrawer");
@@ -370,6 +398,8 @@
     const homeCard = document.getElementById("homeCard");
     const chatCard = document.getElementById("chatCard");
     const apiCard = document.getElementById("apiCard");
+    const chatDock = document.getElementById("chatDock");
+    const mainContainer = document.getElementById("mainContainer");
     const homeNavBtn = document.getElementById("homeNavBtn");
     const chatBox = document.getElementById("chatBox");
     const historyList = document.getElementById("historyList");
@@ -379,9 +409,48 @@
     const plusMenu = document.getElementById("plusMenu");
     const attStrip = document.getElementById("attStrip");
 
-    function syncHomeButton() {
+    function updateKeyboardDockPosition() {
+      if (!chatDock.classList.contains("active-chat")) {
+        chatDock.style.transform = "";
+        mainContainer.style.paddingBottom = "24px";
+        return;
+      }
+      const vv = window.visualViewport;
+      if (vv) {
+        const keyboardOffset = Math.max(0, (window.innerHeight - vv.height - vv.offsetTop));
+        chatDock.style.transform = `translate3d(0, ${-keyboardOffset}px, 0)`;
+        const dockHeight = chatDock.getBoundingClientRect().height || 76;
+        mainContainer.style.paddingBottom = `${Math.round(dockHeight + keyboardOffset + 24)}px`;
+      } else {
+        chatDock.style.transform = "";
+        mainContainer.style.paddingBottom = "144px";
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", updateKeyboardDockPosition);
+      window.visualViewport.addEventListener("scroll", updateKeyboardDockPosition);
+    }
+    window.addEventListener("resize", updateKeyboardDockPosition);
+
+    msgInput.addEventListener("focus", () => {
+      updateKeyboardDockPosition();
+      setTimeout(() => {
+        updateKeyboardDockPosition();
+        msgInput.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 220);
+    });
+    msgInput.addEventListener("blur", () => {
+      setTimeout(updateKeyboardDockPosition, 160);
+    });
+
+    function syncWorkspaceMode() {
       const onHome = homeCard.style.display !== "none";
       homeNavBtn.style.display = onHome ? "none" : "inline-flex";
+      coinBadge.style.display = onHome ? "none" : "inline-flex";
+      chatDock.classList.toggle("active-chat", !onHome);
+      updateKeyboardDockPosition();
     }
 
     function setStatus(txt, ok = false) {
@@ -405,23 +474,21 @@
       document.getElementById("refBreakdownText").textContent =
         `Ref (20%): ${refBonus.toFixed(2)} | Inst (20%): ${instBonus.toFixed(2)} | Creator (60%): ${creatorBalance.toFixed(2)}`;
       document.getElementById("myRefBox").textContent = `Code: ${code}${activeRefCode ? " | Applied: " + activeRefCode : ""}`;
-      document.getElementById("homeRefLine").textContent =
-        `Referral Code: ${code} • Referral Balance: ${refTotal.toFixed(2)} • Coins: ${coins}`;
       try {
-        localStorage.setItem("dhamaka_coins_v9", String(coins));
-        localStorage.setItem("dhamaka_creator_v9", String(creatorBalance));
-        localStorage.setItem("dhamaka_withdraw_v9", String(withdrawableBalance));
-        localStorage.setItem("dhamaka_ref_count_v9", String(refCount));
-        localStorage.setItem("dhamaka_ref_bonus_v9", String(refBonus));
-        localStorage.setItem("dhamaka_inst_bonus_v9", String(instBonus));
-        localStorage.setItem("dhamaka_active_ref_v9", activeRefCode);
+        localStorage.setItem("dhamaka_coins_v12", String(coins));
+        localStorage.setItem("dhamaka_creator_v12", String(creatorBalance));
+        localStorage.setItem("dhamaka_withdraw_v12", String(withdrawableBalance));
+        localStorage.setItem("dhamaka_ref_count_v12", String(refCount));
+        localStorage.setItem("dhamaka_ref_bonus_v12", String(refBonus));
+        localStorage.setItem("dhamaka_inst_bonus_v12", String(instBonus));
+        localStorage.setItem("dhamaka_active_ref_v12", activeRefCode);
       } catch (_) {}
     }
 
     function saveChats() {
       try {
-        localStorage.setItem("dhamaka_chats_v9", JSON.stringify(chats.slice(0, 20)));
-        localStorage.setItem("dhamaka_active_chat_v9", activeChatId);
+        localStorage.setItem("dhamaka_chats_v12", JSON.stringify(chats.slice(0, 20)));
+        localStorage.setItem("dhamaka_active_chat_v12", activeChatId);
       } catch (_) {}
     }
 
@@ -442,7 +509,7 @@
           saveChats();
           homeCard.style.display = "none";
           chatCard.style.display = "flex";
-          syncHomeButton();
+          syncWorkspaceMode();
           renderMessages();
           renderHistory();
           leftDrawer.classList.remove("open");
@@ -520,16 +587,31 @@
         document.getElementById("contactSenderInput").value = [name, phone, email].filter(Boolean).join(" • ");
       }
 
+      const parts = name.trim().split(/\s+/);
+      const initials = ((parts[0]?.[0] || "C") + (parts[1]?.[0] || "B")).toUpperCase();
+
       const av = document.getElementById("profileAvatar");
+      const homeOrb = document.getElementById("homeLogoOrb");
+      const topProfBtn = document.getElementById("profileToggleBtn");
       av.innerHTML = "";
+      homeOrb.innerHTML = "";
+
       if (photo) {
-        const img = document.createElement("img");
-        img.src = photo;
-        img.alt = "Icon";
-        av.appendChild(img);
+        const img1 = document.createElement("img");
+        img1.src = photo;
+        img1.alt = "Icon";
+        av.appendChild(img1);
+
+        const img2 = document.createElement("img");
+        img2.src = photo;
+        img2.alt = "3D Logo";
+        homeOrb.appendChild(img2);
+
+        topProfBtn.innerHTML = `<img src="${photo}" alt="Profile" />`;
       } else {
-        const parts = name.trim().split(/\s+/);
-        av.textContent = ((parts[0]?.[0] || "C") + (parts[1]?.[0] || "B")).toUpperCase();
+        av.textContent = initials;
+        homeOrb.textContent = "DH";
+        topProfBtn.textContent = "👤";
       }
       refreshBalancesAndRef();
     }
@@ -551,9 +633,9 @@
     });
 
     homeNavBtn.onclick = () => {
-      homeCard.style.display = "block";
+      homeCard.style.display = "flex";
       chatCard.style.display = "none";
-      syncHomeButton();
+      syncWorkspaceMode();
       leftDrawer.classList.remove("open");
       rightDrawer.classList.remove("open");
     };
@@ -561,7 +643,7 @@
     document.getElementById("startBtn").onclick = () => {
       homeCard.style.display = "none";
       chatCard.style.display = "flex";
-      syncHomeButton();
+      syncWorkspaceMode();
       renderMessages();
       msgInput.focus();
     };
@@ -575,7 +657,7 @@
       renderMessages();
       homeCard.style.display = "none";
       chatCard.style.display = "flex";
-      syncHomeButton();
+      syncWorkspaceMode();
       leftDrawer.classList.remove("open");
     };
 
@@ -606,7 +688,7 @@
       r.onload = () => {
         try { localStorage.setItem("dhamaka_p_photo", String(r.result || "")); } catch (_) {}
         loadProfile();
-        setStatus("प्रोफाइल आइकन फोटो अपडेट भयो!", true);
+        setStatus("प्रोफाइल फोटो अपडेट भयो!", true);
       };
       r.readAsDataURL(f);
     };
@@ -626,7 +708,7 @@
 
     document.getElementById("openApiSettingsBtn").onclick = () => {
       apiCard.style.display = apiCard.style.display === "none" ? "flex" : "none";
-      document.getElementById("apiKeyInput").value = localStorage.getItem("dhamaka_key_v9") || "";
+      document.getElementById("apiKeyInput").value = localStorage.getItem("dhamaka_key_v12") || "";
       rightDrawer.classList.remove("open");
     };
 
@@ -643,39 +725,39 @@
       const body = document.getElementById("contactMsgInput").value.trim();
       if (!body) { setStatus("कृपया Contact Us म्यासेज लेख्नुहोस्।"); return; }
       document.getElementById("contactMsgInput").value = "";
-      setStatus(`Contact Us म्यासेज सेभ/पठाइयो (${sender || "User"})!`, true);
+      setStatus(`Contact Us म्यासेज पठाइयो (${sender || "User"})!`, true);
     };
 
     document.getElementById("saveApiBtn").onclick = () => {
       const k = document.getElementById("apiKeyInput").value.trim();
       if (!k) { setStatus("कृपया Gemini API Key राख्नुहोस्।"); return; }
-      try { localStorage.setItem("dhamaka_key_v9", k); } catch (_) {}
+      try { localStorage.setItem("dhamaka_key_v12", k); } catch (_) {}
       apiCard.style.display = "none";
       setStatus("Gemini API Key सेभ भयो! अब च्याट चल्छ।", true);
     };
 
     document.getElementById("clearApiBtn").onclick = () => {
-      try { localStorage.removeItem("dhamaka_key_v9"); } catch (_) {}
+      try { localStorage.removeItem("dhamaka_key_v12"); } catch (_) {}
       document.getElementById("apiKeyInput").value = "";
       setStatus("API Key हटाइयो।", true);
     };
 
     document.getElementById("toggleThemeBtn").onclick = () => {
       lightMode = !lightMode;
-      try { localStorage.setItem("dhamaka_light_v9", lightMode ? "1" : "0"); } catch (_) {}
+      try { localStorage.setItem("dhamaka_light_v12", lightMode ? "1" : "0"); } catch (_) {}
       applyTheme();
     };
 
     document.getElementById("savePinBtn").onclick = () => {
       const pin = document.getElementById("pinInput").value.trim();
       if (pin.length < 4) { setStatus("कम्तीमा ४ अंक/अक्षरको PIN राख्नुहोस्।"); return; }
-      try { localStorage.setItem("dhamaka_pin_v9", pin); } catch (_) {}
+      try { localStorage.setItem("dhamaka_pin_v12", pin); } catch (_) {}
       document.getElementById("pinInput").value = "";
       setStatus("PIN सेट भयो!", true);
     };
 
     document.getElementById("lockAppBtn").onclick = () => {
-      const savedPin = localStorage.getItem("dhamaka_pin_v9") || "";
+      const savedPin = localStorage.getItem("dhamaka_pin_v12") || "";
       if (!savedPin) { setStatus("पहिले PIN सेट गर्नुहोस्।"); return; }
       const entered = prompt("PIN लेखेर अनलक गर्नुहोस्:");
       if (entered === savedPin) setStatus("अनलक भयो!", true);
@@ -784,55 +866,90 @@
         chip.appendChild(rm);
         attStrip.appendChild(chip);
       });
+      updateKeyboardDockPosition();
     }
 
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     let rec = null;
     let listening = false;
-    document.getElementById("voiceBtn").onclick = () => {
-      if (!SR) { setStatus("यो ब्राउजरमा भ्वाइस सपोर्ट छैन; किबोर्डको माइक प्रयोग गर्नुहोस्।"); return; }
-      if (listening) {
-        listening = false;
-        document.getElementById("voiceBtn").classList.remove("active");
-        document.getElementById("voiceBar").classList.remove("show");
-        try { rec.stop(); } catch (_) {}
-        return;
-      }
-      rec = new SR();
-      rec.lang = "ne-NP";
-      rec.interimResults = true;
-      rec.continuous = true;
-      const startTxt = msgInput.value ? msgInput.value + " " : "";
-      rec.onresult = (ev) => {
-        let spoken = "";
-        for (let i = 0; i < ev.results.length; i++) spoken += ev.results[i][0].transcript;
-        msgInput.value = (startTxt + spoken).trim();
-      };
-      rec.onerror = () => {
-        listening = false;
-        document.getElementById("voiceBtn").classList.remove("active");
-        document.getElementById("voiceBar").classList.remove("show");
-      };
-      listening = true;
-      document.getElementById("voiceBtn").classList.add("active");
-      document.getElementById("voiceBar").classList.add("show");
-      try { rec.start(); } catch (_) {}
-    };
-    document.getElementById("stopVoiceBtn").onclick = () => {
+
+    function stopLongVoice() {
       listening = false;
       document.getElementById("voiceBtn").classList.remove("active");
       document.getElementById("voiceBar").classList.remove("show");
       try { rec?.stop(); } catch (_) {}
+      updateKeyboardDockPosition();
+    }
+
+    function runLongSpeechLoop() {
+      if (!SR || !listening) return;
+      rec = new SR();
+      rec.lang = "ne-NP";
+      rec.interimResults = true;
+      rec.continuous = true;
+
+      const baseText = msgInput.value.trim() ? msgInput.value.trim() + " " : "";
+      let committed = "";
+
+      rec.onresult = (ev) => {
+        let interim = "";
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const chunk = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) committed += chunk + " ";
+          else interim += chunk;
+        }
+        msgInput.value = (baseText + committed + interim).replace(/\s+/g, " ").trim();
+      };
+
+      rec.onerror = (ev) => {
+        if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          setStatus("कृपया माइक्रोफोन अनुमति दिनुहोस्।");
+          stopLongVoice();
+        }
+      };
+
+      rec.onend = () => {
+        if (listening) {
+          setTimeout(() => {
+            if (listening) {
+              try { runLongSpeechLoop(); } catch (_) {}
+            }
+          }, 120);
+        }
+      };
+
+      try { rec.start(); } catch (_) {}
+    }
+
+    document.getElementById("voiceBtn").onclick = () => {
+      if (!SR) {
+        setStatus("यो ब्राउजरमा भ्वाइस सपोर्ट छैन; किबोर्डको माइक प्रयोग गर्नुहोस्।");
+        return;
+      }
+      if (listening) {
+        stopLongVoice();
+        return;
+      }
+      listening = true;
+      document.getElementById("voiceBtn").classList.add("active");
+      document.getElementById("voiceBar").classList.add("show");
+      updateKeyboardDockPosition();
+      runLongSpeechLoop();
+    };
+
+    document.getElementById("stopVoiceBtn").onclick = () => {
+      stopLongVoice();
       msgInput.focus();
     };
 
     async function sendMsg() {
+      stopLongVoice();
       const text = msgInput.value.trim();
       const filesCopy = [...attachments];
       if (!text && !filesCopy.length) { setStatus("कृपया म्यासेज लेख्नुहोस्, बोल्नुहोस्, वा फाइल छान्नुहोस्।"); return; }
       if (coins < 5) { setStatus("कोइन पुगेन।"); return; }
 
-      const key = localStorage.getItem("dhamaka_key_v9") || "";
+      const key = localStorage.getItem("dhamaka_key_v12") || "";
       if (!key) {
         apiCard.style.display = "flex";
         setStatus("Gemini API Key राखिएको छैन — माथिको बक्समा API Key राखी Save API Key थिच्नुहोस्।");
@@ -841,7 +958,7 @@
 
       homeCard.style.display = "none";
       chatCard.style.display = "flex";
-      syncHomeButton();
+      syncWorkspaceMode();
       const c = getActiveChat();
       if (c.title === "नयाँ च्याट" && text) c.title = text.slice(0, 32);
       c.messages.push({ role: "user", text, files: filesCopy.map((f) => f.name) });
@@ -944,7 +1061,7 @@
     updateCalc();
     renderHistory();
     renderMessages();
-    syncHomeButton();
+    syncWorkspaceMode();
   </script>
 </body>
 </html>
