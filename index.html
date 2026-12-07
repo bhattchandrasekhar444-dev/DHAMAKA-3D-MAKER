@@ -3,1936 +3,273 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>DHAMAKA.AI - Your personal</title>
   <style>
     :root {
       --bg: #0b0d13;
       --card: #151822;
-      --card-border: #262b3a;
+      --border: #262b3a;
       --primary: #ff5722;
       --accent: #ffb300;
       --text: #f5f7fc;
       --muted: #9aa3b2;
-      --chip-bg: #1e2230;
-      --success: #81c784;
-      --danger: #ff8a80;
-      --radius: 16px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 40;
-    }
-
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 315px;
-      max-width: 88vw;
-      height: 100vh;
-      background: #12151e;
-      border-right: 1px solid var(--card-border);
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      z-index: 50;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-      overflow-y: auto;
-    }
-
-    .side-drawer.open {
-      transform: translateX(0);
-    }
-
-    .profile-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ff5722, #ffb300);
-      color: #11141c;
-      font-weight: 800;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .profile-name {
-      font-size: 0.96rem;
-      font-weight: 700;
-    }
-
-    .profile-role {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .box-title {
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .credit-big {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .credit-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .meter-bar {
-      width: 100%;
-      height: 8px;
-      background: #0c0e14;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #ff5722, #ffb300);
-      transition: width 0.25s ease;
-    }
-
-    .chat-history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 220px;
-      overflow-y: auto;
-      margin-top: 6px;
-    }
-
-    .history-item {
-      background: #0e1017;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .history-item.active {
-      border-color: var(--primary);
-      background: rgba(255, 87, 34, 0.14);
-    }
-
-    .history-title {
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .history-meta {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .main-shell {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px 14px 154px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      background: var(--chip-bg);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--primary);
-    }
-
-    .credits-pill {
-      background: rgba(255, 179, 0, 0.12);
-      border: 1px solid rgba(255, 179, 0, 0.35);
-      color: var(--accent);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .hero-banner {
-      background: radial-gradient(circle at top, #271810 0%, #10131c 68%, #0b0d13 100%);
-      border: 1px solid #352922;
-      border-radius: 18px;
-      padding: 18px 16px 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 10px 30px rgba(255, 111, 0, 0.14);
-    }
-
-    .emblem-wrap {
-      width: 84px;
-      height: 84px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 0 14px rgba(255, 145, 0, 0.5));
-    }
-
-    .brand-title {
-      font-size: 1.95rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      line-height: 1.05;
-      background: linear-gradient(180deg, #fff3c4 0%, #ffb300 45%, #e65100 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
-    }
-
-    .brand-personal {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #f4f6fb;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .start-colorful-btn {
-      background: linear-gradient(135deg, #ff3d00, #ff9100, #ffd600);
-      color: #101218;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 34px;
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 145, 0, 0.35);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .hint-text {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .api-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      background: #0e1017;
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    select {
-      flex: 1;
-      min-width: 165px;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--primary);
-    }
-
-    .small-btn {
-      background: var(--chip-bg);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .small-btn:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .danger-btn {
-      background: rgba(255, 138, 128, 0.12);
-      color: var(--danger);
-      border: 1px solid rgba(255, 138, 128, 0.35);
-    }
-
-    .qr-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #0e1017;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 10px;
-      flex-wrap: wrap;
-    }
-
-    .qr-box img {
-      width: 112px;
-      height: 112px;
-      border-radius: 8px;
-      background: #fff;
-      padding: 4px;
-    }
-
-    .stream-area {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 200px;
-    }
-
-    .msg-bubble {
-      padding: 11px 13px;
-      border-radius: 13px;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      max-width: 92%;
-    }
-
-    .msg-bubble.user {
-      align-self: flex-end;
-      background: rgba(255, 87, 34, 0.22);
-      border: 1px solid rgba(255, 87, 34, 0.5);
-    }
-
-    .msg-bubble.ai {
-      align-self: flex-start;
-      background: #1c202e;
-      border: 1px solid var(--card-border);
-    }
-
-    .msg-img {
-      margin-top: 8px;
-      max-width: 100%;
-      max-height: 360px;
-      border-radius: 10px;
-      display: block;
-      object-fit: contain;
-      background: #090b10;
-    }
-
-    .download-link {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .attachments-strip {
-      display: none;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .attachments-strip.has-items {
-      display: flex;
-    }
-
-    .att-chip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #1a1f2d;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      color: var(--text);
-    }
-
-    .att-chip img {
-      width: 24px;
-      height: 24px;
-      border-radius: 5px;
-      object-fit: cover;
-    }
-
-    .att-remove {
-      background: none;
-      border: none;
-      color: var(--danger);
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    .voice-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(255, 87, 34, 0.14);
-      border: 1px solid rgba(255, 87, 34, 0.45);
-      border-radius: 12px;
-      padding: 8px 11px;
-      margin-bottom: 8px;
-      font-size: 0.82rem;
-    }
-
-    .voice-bar.active {
-      display: flex;
-    }
-
-    .voice-controls {
-      display: flex;
-      gap: 6px;
-    }
-
-    .composer-dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(180deg, rgba(11, 13, 19, 0.85), #0b0d13 30%);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--card-border);
-      padding: 10px 12px 12px;
-      z-index: 30;
-    }
-
-    .composer-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .plus-menu {
-      display: none;
-      position: absolute;
-      bottom: 58px;
-      left: 0;
-      background: #171b26;
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 6px;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      z-index: 35;
-    }
-
-    .plus-menu.open {
-      display: flex;
-    }
-
-    .plus-item {
-      background: transparent;
-      color: var(--text);
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      text-align: left;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .plus-item:hover {
-      background: var(--chip-bg);
-    }
-
-    .composer-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 7px;
-      background: #141822;
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 6px 8px;
-    }
-
-    .circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: var(--chip-bg);
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .circle-btn.voice-active {
-      background: rgba(255, 87, 34, 0.25);
-      border-color: var(--primary);
-      color: var(--accent);
-    }
-
-    .send-circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, #ff5722, #ff8f00);
-      color: #fff;
-      font-size: 0.92rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .send-circle-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    #mainInput {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 0.92rem;
-      line-height: 1.4;
-      max-height: 110px;
-      resize: none;
-      padding: 8px 4px;
-      outline: none;
-    }
-
-    .status-msg {
-      font-size: 0.82rem;
-      color: var(--danger);
-      text-align: center;
-      min-height: 18px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); background: #10131c; position: sticky; top: 0; z-index: 20; }
+    .btn { background: #1e2333; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, #ff3d00, #ffb300); color: #111; border: none; border-radius: 999px; padding: 12px 28px; font-weight: 900; font-size: 1rem; cursor: pointer; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px 110px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .hero { text-align: center; padding: 22px 14px; background: radial-gradient(circle at top, #2a1810, #12151f 70%); }
+    .title { font-size: 1.9rem; font-weight: 900; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+    .drawer { display: none; flex-direction: column; gap: 10px; background: #121622; border: 1px solid var(--primary); border-radius: 16px; padding: 14px; }
+    .drawer.open { display: flex; }
+    input, select, textarea { width: 100%; background: #0d1017; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; }
+    .chat-box { display: flex; flex-direction: column; gap: 10px; min-height: 180px; }
+    .msg { padding: 10px 12px; border-radius: 12px; max-width: 90%; white-space: pre-wrap; line-height: 1.45; }
+    .msg.user { align-self: flex-end; background: rgba(255, 87, 34, 0.25); border: 1px solid var(--primary); }
+    .msg.ai { align-self: flex-start; background: #1d2232; border: 1px solid var(--border); }
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; background: #0e1119; border-top: 1px solid var(--border); padding: 10px 12px; z-index: 25; }
+    .dock-inner { max-width: 640px; margin: 0 auto; display: flex; gap: 8px; align-items: center; }
+    .status { font-size: 0.85rem; color: #ff9e80; min-height: 20px; }
   </style>
 </head>
 <body>
-  <div id="loginGateModal" style="display:none; position:fixed; inset:0; background:rgba(11,13,19,0.96); z-index:90; align-items:center; justify-content:center; padding:16px;">
-    <div class="card" style="width:100%; max-width:420px; gap:12px;">
-      <div class="section-label">DHAMAKA.AI Login</div>
-      <h2 style="font-size:1.15rem; font-weight:800;">फोन नम्बर वा इमेलबाट लगइन गर्नुहोस्</h2>
-      <p class="hint-text">सुरु गर्न आफ्नो नाम, र फोन नम्बर वा इमेल राख्नुहोस्।</p>
-      <input type="text" id="loginNameInput" placeholder="तपाईंको नाम (Your Name)" />
-      <input type="text" id="loginPhoneInput" placeholder="फोन नम्बर (Phone Number)" />
-      <input type="text" id="loginEmailInput" placeholder="इमेल (Email)" />
-      <button class="start-colorful-btn" type="button" id="submitLoginBtn" style="padding:11px 20px; font-size:0.95rem;">✓ Login &amp; Continue</button>
-      <div class="hint-text" id="loginGateError" style="color:var(--danger);"></div>
-    </div>
+  <div class="topbar">
+    <button class="btn" type="button" id="menuToggleBtn">☰ Menu</button>
+    <span class="btn" id="coinBadge">⚡ 300 Coins</span>
   </div>
 
-  <div id="passcodeLockModal" style="display:none; position:fixed; inset:0; background:rgba(11,13,19,0.96); z-index:95; align-items:center; justify-content:center; padding:16px;">
-    <div class="card" style="width:100%; max-width:380px; gap:12px;">
-      <div class="section-label">Security Lock</div>
-      <h2 style="font-size:1.1rem; font-weight:800;">Password / PIN राखेर अनलक गर्नुहोस्</h2>
-      <input type="password" id="unlockPasscodeInput" placeholder="आफ्नो Password / PIN लेख्नुहोस्" />
-      <button class="start-colorful-btn" type="button" id="unlockPasscodeBtn" style="padding:10px 18px; font-size:0.92rem;">🔓 Unlock</button>
-      <div class="hint-text" id="unlockPasscodeError" style="color:var(--danger);"></div>
-    </div>
-  </div>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <aside class="side-drawer" id="sideDrawer">
-    <div class="info-box">
-      <div class="box-title">Menu</div>
-      <button class="small-btn" id="drawerNewChatBtn" type="button">+ New Chat</button>
-      <button class="small-btn" id="drawerChatsListBtn" type="button">💬 Chats History</button>
-      <button class="small-btn" id="drawerPayWithdrawBtn" type="button">💳 Pay &amp; Withdraw (Coins)</button>
-      <button class="small-btn" id="drawerShareBtn" type="button">📲 Share / QR / Install</button>
-      <button class="small-btn" id="downloadAppBtn" type="button">📥 Download App</button>
-      <div id="drawerChatsBox" style="display:none;">
-        <div class="chat-history-list" id="chatHistoryList"></div>
-      </div>
+  <div class="wrap">
+    <div class="drawer" id="menuDrawer">
+      <strong>DHAMAKA.AI Menu</strong>
+      <button class="btn" type="button" id="newChatBtn">+ New Chat</button>
+      <button class="btn" type="button" id="togglePayBtn">💳 Coins &amp; Withdraw (60/20/20 &amp; 20/80 Net)</button>
+      <button class="btn" type="button" id="toggleApiBtn">🔑 Gemini API Key</button>
+      <input type="text" id="profileNameInput" placeholder="तपाईंको नाम" />
+      <button class="btn" type="button" id="saveProfileBtn">Save Name</button>
     </div>
 
-    <div class="info-box">
-      <div class="box-title">Daily Credits &amp; 60/20/20 Net Split</div>
-      <div class="credit-big" id="sideCreditText">300 Coins (रु. 300)</div>
-      <div class="meter-bar">
-        <div class="meter-fill" id="sideCreditMeter"></div>
-      </div>
-      <div class="credit-sub" id="sideCreditBreakdown"></div>
-      <div class="credit-sub" id="referralChainSummary"></div>
-      <input type="text" id="myRefLinkInput" readonly />
-      <button class="small-btn" id="copyRefLinkBtn" type="button">🔗 Copy Install Referral Link</button>
-      <button class="small-btn" id="copyInviteMsgBtn" type="button">📣 Copy Invite Message</button>
-    </div>
-
-    <div class="info-box" id="drawerUserBottomBox" style="margin-top: auto;">
-      <div class="box-title">User Profile</div>
-      <div class="profile-top" style="border-bottom: none; padding-bottom: 4px;">
-        <div class="avatar" id="sideAvatar">CB</div>
-        <div>
-          <div class="profile-name" id="sideProfileName">Chandra Shikhar Bhatt</div>
-          <div class="profile-role" id="sideProfileContactMeta">Phone • Email</div>
-        </div>
-      </div>
-      <input type="text" id="sideNameInput" placeholder="नाम (Name)" maxlength="50" />
-      <input type="text" id="sidePhoneInput" placeholder="फोन नम्बर (Phone Number)" maxlength="25" />
-      <input type="text" id="sideEmailInput" placeholder="इमेल (Email)" maxlength="80" />
-      <input type="file" id="sidePhotoInput" accept="image/*" style="display:none;" />
-      <div class="api-row">
-        <button class="small-btn" id="pickSidePhotoBtn" type="button">📷 फोटो</button>
-        <button class="small-btn" id="sideSaveNameBtn" type="button">Save Profile</button>
-      </div>
-
-      <div class="box-title" style="margin-top: 6px;">Settings &amp; Security</div>
-      <div class="api-row">
-        <button class="small-btn" id="toggleThemeModeBtn" type="button">🌙 Dark Mode</button>
-        <button class="small-btn" id="toggleStrictLockBtn" type="button">🎯 Exact Match: ON</button>
-      </div>
-      <input type="password" id="appPasscodeInput" placeholder="नयाँ वा बदल्ने Password / PIN राख्नुहोस्" maxlength="32" />
-      <div class="api-row">
-        <button class="small-btn" id="savePasscodeBtn" type="button">🔐 Set / Change Password</button>
-        <button class="small-btn" id="lockNowBtn" type="button">🔒 Lock</button>
-        <button class="small-btn danger-btn" id="clearPasscodeBtn" type="button">Remove</button>
-      </div>
-
-      <div class="box-title" style="margin-top: 6px;">Contact Us</div>
-      <div class="api-row" style="gap: 12px;">
-        <a class="small-btn" id="supportWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" style="width: 44px; height: 44px; font-size: 1.2rem; border-radius: 50%;">💬</a>
-        <a class="small-btn" id="supportEmailLink" href="#" aria-label="Email" title="Email" style="width: 44px; height: 44px; font-size: 1.2rem; border-radius: 50%;">✉️</a>
-      </div>
-    </div>
-
-    <button class="small-btn" id="closeDrawerBtn" type="button">Close</button>
-  </aside>
-
-  <div class="main-shell" id="mainShell">
-    <div class="top-bar">
-      <button class="icon-btn" id="openMenuDrawerBtn" type="button" aria-label="Menu" title="Menu">☰</button>
-      <span class="credits-pill" id="topCreditsPill">⚡ 300 Coins</span>
-    </div>
-
-    <div id="homeWelcomeSection" style="display:flex; flex-direction:column; gap:14px;">
-      <div class="hero-banner">
-        <div class="emblem-wrap" aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="82" height="82">
-            <defs>
-              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fff176" />
-                <stop offset="50%" stop-color="#ff9800" />
-                <stop offset="100%" stop-color="#e65100" />
-              </linearGradient>
-              <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="45%" stop-color="#ffca28" />
-                <stop offset="100%" stop-color="#ff5722" />
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="44" fill="none" stroke="url(#ringGrad)" stroke-width="6" />
-            <circle cx="60" cy="60" r="36" fill="none" stroke="#ff9800" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85" />
-            <polygon points="69,14 34,66 57,66 47,106 86,52 62,52" fill="url(#boltGrad)" stroke="#fff3e0" stroke-width="2" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <h1 class="brand-title">DHAMAKA.AI</h1>
-        <div class="brand-personal">Your personal</div>
-        <p class="brand-sub">छिटो, सटिक उत्तर • फोटो एडिट • अधिकतम 10s को 3D कार्टुन भिडियो</p>
-      </div>
-
-      <div class="card" style="align-items: center; text-align: center; padding: 24px 16px; gap: 12px;">
-        <button class="start-colorful-btn" type="button" id="startChatBtn">✦ Start</button>
-        <p class="hint-text" id="homeStartHint">Start थिचेर वा तल म्यासेज/भ्वाइस/क्यामेरा/फाइल पठाएर च्याट सुरु गर्नुहोस्।</p>
-      </div>
-    </div>
-
-    <div class="card" id="esewaCard" style="display:none;">
-      <div class="section-label">Payment, Khalti, eSewa, Bank, BOTIM, PayPal &amp; Withdraw</div>
-      <p class="hint-text">
-        कोइन: <strong>रु. 100 – रु. 5,000</strong> (1 Coin = रु. 1, Net Remaining मा 60/20/20%) • Withdraw न्यूनतम:
-        <strong>रु. 1,000</strong> (NPR), <strong>100 AED</strong> (BOTIM), <strong>10 USD</strong> (PayPal) — Net Remaining मा <strong>20% Creator / 80% User</strong>।
-      </p>
-      <p class="hint-text" id="taxComplianceNote">
-        <strong>सुरक्षा र कर नियम:</strong> बैंक/गेटवे/सेवा शुल्क र लागू हुने कर/चार्ज घटाएपछि बचेको <strong>Net Remaining</strong> बाट मात्र हिसाब हुन्छ। नेपाली कर/आयकर नियमअनुसार आफ्नो आम्दानीको हिसाब-किताब राख्नुहोस्।
-      </p>
-
-      <div class="api-row">
-        <button class="small-btn" type="button" onclick="selectPresetCoinAmount(100)">रु. 100</button>
-        <button class="small-btn" type="button" onclick="selectPresetCoinAmount(500)">रु. 500</button>
-        <button class="small-btn" type="button" onclick="selectPresetCoinAmount(1000)">रु. 1,000</button>
-      </div>
-
-      <div class="api-row">
-        <select id="countrySelect">
-          <option value="Nepal" selected>🇳🇵 Nepal</option>
-          <option value="United Arab Emirates">🇦🇪 United Arab Emirates (UAE)</option>
-          <option value="United States">🇺🇸 United States (USA)</option>
-          <option value="India">🇮🇳 India</option>
-          <option value="Other Country">🌍 Other Country</option>
-        </select>
-
-        <select id="paymentMethodSelect">
-          <option value="eSewa (Nepal)">🇳🇵 eSewa</option>
-          <option value="Khalti (Nepal)">💜 Khalti</option>
-          <option value="Bank Account">🏦 Bank Account</option>
-          <option value="BOTIM (AED)">🌐 BOTIM</option>
-          <option value="PayPal (USD)">🌍 PayPal</option>
-        </select>
-      </div>
-
-      <div class="api-row">
-        <input type="text" id="backendApiEndpointInput" placeholder="Backend Payment URL (ऐच्छिक / Real Money API)" />
-        <input type="text" id="creatorReceivingIdInput" placeholder="आफ्नो पेमेन्ट पाउने ID / नम्बर (Creator Account)" />
-        <button class="small-btn" id="saveCreatorPaymentConfigBtn" type="button">Save Payment Setup</button>
-      </div>
-
-      <div id="dynamicPaymentFieldsBox" style="display:flex; flex-direction:column; gap:8px;">
-        <input type="text" id="esewaMerchantIdInput" placeholder="eSewa नम्बर / eSewa ID" />
-      </div>
-
-      <div class="api-row">
-        <input type="number" id="coinAmountInput" min="100" max="5000" step="1" value="100" placeholder="रकम लेख्नुहोस् (जस्तै: 200)" />
-        <input type="number" id="platformFeeInput" min="0" max="1000" step="1" value="0" placeholder="सबै चार्ज / Fee कटाउने रकम" />
-      </div>
-      <div class="api-row">
-        <input type="text" id="esewaTxnInput" placeholder="Payment Reference / Khalti pidx / Transaction ID" />
-        <button class="small-btn" id="submitCoinOrderBtn" type="button">Add Coins</button>
-      </div>
-      <div class="hint-text" id="liveSplitPreview"></div>
-
-      <div class="api-row">
-        <select id="withdrawMethodSelect">
-          <option value="eSewa Wallet (NPR)">eSewa (Min रु. 1,000)</option>
-          <option value="Khalti Wallet (NPR)">Khalti (Min रु. 1,000)</option>
-          <option value="Bank Account (NPR)">Bank Account (Min रु. 1,000)</option>
-          <option value="BOTIM (AED)">BOTIM (Min 100 AED)</option>
-          <option value="PayPal / USD (USD)">PayPal / USD (Min 10 USD)</option>
-        </select>
-        <input type="number" id="withdrawAmountInput" min="1" step="any" placeholder="Withdraw रकम" />
-        <input type="number" id="withdrawGatewayFeeInput" min="0" step="any" value="0" placeholder="बैंक / गेटवे / सर्भिस चार्ज" />
-        <button class="small-btn" id="submitWithdrawBtn" type="button">Request Withdraw (20% / 80%)</button>
-      </div>
-      <div class="hint-text" id="withdrawSplitPreview"></div>
-      <div class="hint-text" id="esewaActivityLog"></div>
-    </div>
-
-    <div class="card" id="shareCard" style="display:none;">
-      <div class="section-label">Share Referral Link &amp; QR Code</div>
-      <p class="hint-text">साथीलाई यो लिङ्क वा QR पठाउनुहोस्—साथीले खोल्दा सिधै Install मात्र गर्न सक्ने लिङ्क तयार छ।</p>
-      <div class="qr-box">
-        <img id="shareQrImg" alt="App QR Code" />
-        <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
-          <input type="text" id="shareLinkInput" readonly />
-          <button class="small-btn" id="copyShareLinkBtn" type="button">📋 Copy Referral Link</button>
-        </div>
+    <div class="card hero" id="homeCard">
+      <div class="title">DHAMAKA.AI</div>
+      <div><strong>Your personal</strong></div>
+      <p class="muted">छिटो च्याट • फोटो एडिट • 10s 3D भिडियो आइडिया</p>
+      <div style="margin-top: 12px;">
+        <button class="btn-primary" type="button" id="startBtn">✦ Start</button>
       </div>
     </div>
 
     <div class="card" id="apiCard" style="display:none;">
-      <div class="section-label">API Key Setup</div>
-      <div class="api-row">
-        <input type="password" id="apiKeyInput" placeholder="Paste Gemini API Key (AIza...)" autocomplete="off" />
-        <button class="small-btn" id="saveKeyBtn" type="button">Save</button>
-        <button class="small-btn danger-btn" id="forgetKeyBtn" type="button">Forget</button>
+      <strong>Gemini API Key</strong>
+      <input type="password" id="apiKeyInput" placeholder="Paste Gemini API Key (AIza...)" />
+      <button class="btn" type="button" id="saveApiBtn">Save API Key</button>
+    </div>
+
+    <div class="card" id="payCard" style="display:none;">
+      <strong>Payment, Coins &amp; Withdraw (Net Remaining)</strong>
+      <p class="muted">
+        कोइन/रिफरल (Net Remaining): <strong>60% Creator / 20% Referrer / 20% Installer</strong><br />
+        विथड्र (Net Remaining, Min रु. 1,000 / 100 AED / 10 USD): <strong>20% Creator / 80% User</strong>
+      </p>
+      <select id="payMethodSelect">
+        <option value="eSewa">eSewa (Nepal)</option>
+        <option value="Khalti">Khalti (Nepal)</option>
+        <option value="Bank">Bank Account</option>
+        <option value="BOTIM">BOTIM (AED)</option>
+        <option value="PayPal">PayPal (USD)</option>
+      </select>
+      <input type="number" id="grossInput" value="1000" min="100" placeholder="Gross रकम" />
+      <input type="number" id="feeInput" value="0" min="0" placeholder="सबै चार्ज / Fee" />
+      <input type="text" id="accountDetailInput" placeholder="नम्बर / ID / बैंक नाम, खातावालाको नाम, खाता वा फोन नम्बर" />
+      <div class="muted" id="calcOutput"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" type="button" id="addCoinBtn">+ Add Coins</button>
+        <button class="btn" type="button" id="withdrawBtn">Request Withdraw</button>
       </div>
     </div>
 
-    <div class="card" id="chatStreamCard" style="display:none;">
-      <div class="stream-area" id="streamArea"></div>
+    <div class="card" id="chatCard" style="display:none;">
+      <div class="chat-box" id="chatBox"></div>
     </div>
 
-    <div class="status-msg" id="statusMsg"></div>
+    <div class="status" id="statusBox"></div>
   </div>
 
-  <div class="composer-dock">
-    <div class="composer-inner">
-      <div class="plus-menu" id="plusMenu">
-        <button class="plus-item" id="pickCameraBtn" type="button">📸 क्यामेरा (Camera)</button>
-        <button class="plus-item" id="pickPhotoBtn" type="button">📷 फोटो (Photo)</button>
-        <button class="plus-item" id="pickVideoBtn" type="button">🎬 भिडियो (Video)</button>
-        <button class="plus-item" id="pickFileBtn" type="button">📄 फाइल्स (Files)</button>
-      </div>
-
-      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" />
-      <input type="file" id="photoInput" accept="image/*" multiple style="display:none" />
-      <input type="file" id="videoInput" accept="video/*" multiple style="display:none" />
-      <input type="file" id="fileInput" accept=".pdf,.txt,.csv,.md,.json,.doc,.docx,image/*,video/*" multiple style="display:none" />
-
-      <div class="attachments-strip" id="attachmentsStrip"></div>
-
-      <div class="voice-bar" id="voiceBar">
-        <span id="voiceStatusText">🎙️ सुन्दैछु...</span>
-        <div class="voice-controls">
-          <button class="small-btn" id="pauseVoiceBtn" type="button">⏸ Pause</button>
-          <button class="small-btn" id="stopVoiceBtn" type="button">✓ Done</button>
-        </div>
-      </div>
-
-      <div class="composer-row">
-        <button class="circle-btn" id="plusBtn" type="button" title="Camera, Photo, Video, Files">+</button>
-        <textarea id="mainInput" rows="1" placeholder="सोध्नुहोस्, फोटो एडिट, वा अधिकतम १०s को 3D भिडियो भन्नुहोस्..."></textarea>
-        <button class="circle-btn" id="voiceBtn" type="button" title="Voice Input">🎤</button>
-        <button class="send-circle-btn" id="sendBtn" type="button" title="Send">➤</button>
-      </div>
+  <div class="dock">
+    <div class="dock-inner">
+      <input type="text" id="msgInput" placeholder="यहाँ म्यासेज लेख्नुहोस्..." />
+      <button class="btn" type="button" id="sendBtn">Send</button>
     </div>
   </div>
 
   <script>
-    const DAILY_CREDITS = 300;
-    const MIN_COIN_NPR = 100;
-    const MAX_COIN_NPR = 5000;
-    const MIN_WITHDRAW_NPR = 1000;
-    const MIN_WITHDRAW_AED = 100;
-    const MIN_WITHDRAW_USD = 10;
-    const NPR_PER_USD = 135;
-    const COST_CHAT = 5;
-    const COST_SCENE = 10;
-    const COST_PHOTO = 25;
-    const MAX_ATTACHMENTS = 6;
-    const MAX_FILE_BYTES = 12 * 1024 * 1024;
-    const IMAGE_MODEL = "gemini-2.5-flash-image";
-    const TEXT_MODEL = "gemini-3.5-flash-lite";
-    const VIDEO_MODEL = "veo-2.0-generate-001";
-    const VIDEO_MAX_SECONDS = 10;
-    const DEFAULT_BACKEND_PAYMENT_URL = "";
-    const SUPPORT_EMAIL = "bhattchandrasekhar444@gmail.com";
-    const SUPPORT_WHATSAPP_NUMBER = "9779868889061";
+    let coins = 300;
+    let walletNpr = 0;
 
-    const loginGateModal = document.getElementById("loginGateModal");
-    const loginNameInput = document.getElementById("loginNameInput");
-    const loginPhoneInput = document.getElementById("loginPhoneInput");
-    const loginEmailInput = document.getElementById("loginEmailInput");
-    const loginGateError = document.getElementById("loginGateError");
-    const passcodeLockModal = document.getElementById("passcodeLockModal");
-    const unlockPasscodeInput = document.getElementById("unlockPasscodeInput");
-    const unlockPasscodeError = document.getElementById("unlockPasscodeError");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    const sideDrawer = document.getElementById("sideDrawer");
-    const drawerChatsBox = document.getElementById("drawerChatsBox");
-    const sideAvatar = document.getElementById("sideAvatar");
-    const sideProfileName = document.getElementById("sideProfileName");
-    const sideProfileContactMeta = document.getElementById("sideProfileContactMeta");
-    const sideNameInput = document.getElementById("sideNameInput");
-    const sidePhoneInput = document.getElementById("sidePhoneInput");
-    const sideEmailInput = document.getElementById("sideEmailInput");
-    const sidePhotoInput = document.getElementById("sidePhotoInput");
-    const sideCreditText = document.getElementById("sideCreditText");
-    const sideCreditBreakdown = document.getElementById("sideCreditBreakdown");
-    const sideCreditMeter = document.getElementById("sideCreditMeter");
-    const topCreditsPill = document.getElementById("topCreditsPill");
-    const chatHistoryList = document.getElementById("chatHistoryList");
-    const homeWelcomeSection = document.getElementById("homeWelcomeSection");
-    const chatStreamCard = document.getElementById("chatStreamCard");
-    const streamArea = document.getElementById("streamArea");
-    const startChatBtn = document.getElementById("startChatBtn");
-    const apiKeyInput = document.getElementById("apiKeyInput");
+    const menuDrawer = document.getElementById("menuDrawer");
+    const homeCard = document.getElementById("homeCard");
+    const chatCard = document.getElementById("chatCard");
+    const payCard = document.getElementById("payCard");
     const apiCard = document.getElementById("apiCard");
-    const esewaCard = document.getElementById("esewaCard");
-    const shareCard = document.getElementById("shareCard");
-    const shareLinkInput = document.getElementById("shareLinkInput");
-    const myRefLinkInput = document.getElementById("myRefLinkInput");
-    const referralChainSummary = document.getElementById("referralChainSummary");
-    const shareQrImg = document.getElementById("shareQrImg");
-    const countrySelect = document.getElementById("countrySelect");
-    const paymentMethodSelect = document.getElementById("paymentMethodSelect");
-    const withdrawMethodSelect = document.getElementById("withdrawMethodSelect");
-    const backendApiEndpointInput = document.getElementById("backendApiEndpointInput");
-    const creatorReceivingIdInput = document.getElementById("creatorReceivingIdInput");
-    const dynamicPaymentFieldsBox = document.getElementById("dynamicPaymentFieldsBox");
-    const coinAmountInput = document.getElementById("coinAmountInput");
-    const platformFeeInput = document.getElementById("platformFeeInput");
-    const liveSplitPreview = document.getElementById("liveSplitPreview");
-    const esewaTxnInput = document.getElementById("esewaTxnInput");
-    const withdrawAmountInput = document.getElementById("withdrawAmountInput");
-    const withdrawGatewayFeeInput = document.getElementById("withdrawGatewayFeeInput");
-    const withdrawSplitPreview = document.getElementById("withdrawSplitPreview");
-    const esewaActivityLog = document.getElementById("esewaActivityLog");
-    const appPasscodeInput = document.getElementById("appPasscodeInput");
-    const toggleThemeModeBtn = document.getElementById("toggleThemeModeBtn");
-    const toggleStrictLockBtn = document.getElementById("toggleStrictLockBtn");
-    const supportEmailLink = document.getElementById("supportEmailLink");
-    const supportWhatsappLink = document.getElementById("supportWhatsappLink");
-    const statusMsg = document.getElementById("statusMsg");
-    const plusBtn = document.getElementById("plusBtn");
-    const plusMenu = document.getElementById("plusMenu");
-    const mainInput = document.getElementById("mainInput");
-    const voiceBtn = document.getElementById("voiceBtn");
-    const voiceBar = document.getElementById("voiceBar");
-    const voiceStatusText = document.getElementById("voiceStatusText");
-    const pauseVoiceBtn = document.getElementById("pauseVoiceBtn");
-    const stopVoiceBtn = document.getElementById("stopVoiceBtn");
-    const sendBtn = document.getElementById("sendBtn");
-    const attachmentsStrip = document.getElementById("attachmentsStrip");
+    const chatBox = document.getElementById("chatBox");
+    const statusBox = document.getElementById("statusBox");
+    const coinBadge = document.getElementById("coinBadge");
+    const msgInput = document.getElementById("msgInput");
 
-    let strictExactMatch = localStorage.getItem("dhamaka_strict_match") !== "off";
-    let lightThemeEnabled = localStorage.getItem("dhamaka_theme_mode") === "light";
-
-    function normalizeBackendBase(rawUrl) {
-      return String(rawUrl || "").trim().replace(/\/+$/, "");
+    function setStatus(txt) {
+      statusBox.textContent = txt || "";
     }
 
-    let activeBackendUrl = normalizeBackendBase(localStorage.getItem("dhamaka_backend_url_v1") || DEFAULT_BACKEND_PAYMENT_URL);
-    let creatorReceivingAccount = (localStorage.getItem("dhamaka_creator_receiving_v1") || "").trim();
-    backendApiEndpointInput.value = activeBackendUrl;
-    creatorReceivingIdInput.value = creatorReceivingAccount;
-
-    function showStatus(msg, isSuccess = false) {
-      statusMsg.style.color = isSuccess ? "var(--success)" : "var(--danger)";
-      statusMsg.textContent = msg;
+    function updateBadge() {
+      coinBadge.textContent = `⚡ ${coins} Coins`;
     }
 
-    function appendCreatorHistoryEvent(eventObj) {
-      const record = {
-        id: "ev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        time: new Date().toLocaleString(),
-        ...eventObj
-      };
-      try {
-        const raw = JSON.parse(localStorage.getItem("dhamaka_creator_full_history_v1") || "[]");
-        const list = Array.isArray(raw) ? raw : [];
-        list.unshift(record);
-        localStorage.setItem("dhamaka_creator_full_history_v1", JSON.stringify(list.slice(-500)));
-      } catch (_) {}
-
-      if (activeBackendUrl) {
-        fetch(`${activeBackendUrl}/creator-event`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(record)
-        }).catch(() => {});
-      }
+    function addBubble(role, text) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    async function callBackendPaymentEndpoint(pathSuffix, payload) {
-      if (!activeBackendUrl) {
-        return { ok: true, mode: "local_only" };
-      }
-      const cleanSuffix = pathSuffix.startsWith("/") ? pathSuffix : `/${pathSuffix}`;
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-      try {
-        const res = await fetch(`${activeBackendUrl}${cleanSuffix}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Creator-Account": creatorReceivingAccount
-          },
-          body: JSON.stringify({
-            ...payload,
-            creatorReceivingAccount,
-            clientTimestamp: new Date().toISOString()
-          }),
-          signal: controller.signal
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.message || data.error || `Backend त्रुटि (${res.status})`);
-        }
-        return { ok: true, mode: "backend", data };
-      } catch (err) {
-        if (err && err.name === "AbortError") {
-          throw new Error("ब्याकएन्ड सर्भरबाट समयमै जवाफ आएन (Timeout)।");
-        }
-        throw new Error(err.message || "ब्याकएन्ड पेमेन्ट सर्भरमा जोडिन सकिएन।");
-      } finally {
-        clearTimeout(timer);
-      }
+    function updateCalcPreview() {
+      const gross = Math.max(0, Number(document.getElementById("grossInput").value) || 0);
+      const fee = Math.max(0, Math.min(gross, Number(document.getElementById("feeInput").value) || 0));
+      const net = Number((gross - fee).toFixed(2));
+      document.getElementById("calcOutput").textContent =
+        `Net Remaining: ${net} | Coin/Ref (60/20/20): Creator ${(net*0.6).toFixed(2)}, Ref ${(net*0.2).toFixed(2)}, Inst ${(net*0.2).toFixed(2)} | Withdraw (20/80): Creator ${(net*0.2).toFixed(2)}, User ${(net*0.8).toFixed(2)}`;
     }
 
-    function applyThemeMode() {
-      if (lightThemeEnabled) {
-        document.documentElement.style.setProperty("--bg", "#f4f6fb");
-        document.documentElement.style.setProperty("--card", "#ffffff");
-        document.documentElement.style.setProperty("--card-border", "#d8dee9");
-        document.documentElement.style.setProperty("--text", "#121621");
-        document.documentElement.style.setProperty("--muted", "#525b6e");
-        document.documentElement.style.setProperty("--chip-bg", "#e9edf5");
-      } else {
-        document.documentElement.style.setProperty("--bg", "#0b0d13");
-        document.documentElement.style.setProperty("--card", "#151822");
-        document.documentElement.style.setProperty("--card-border", "#262b3a");
-        document.documentElement.style.setProperty("--text", "#f5f7fc");
-        document.documentElement.style.setProperty("--muted", "#9aa3b2");
-        document.documentElement.style.setProperty("--chip-bg", "#1e2230");
-      }
-      toggleThemeModeBtn.textContent = lightThemeEnabled ? "☀️ Light Mode" : "🌙 Dark Mode";
-    }
-
-    toggleThemeModeBtn.addEventListener("click", () => {
-      lightThemeEnabled = !lightThemeEnabled;
-      try { localStorage.setItem("dhamaka_theme_mode", lightThemeEnabled ? "light" : "dark"); } catch (_) {}
-      applyThemeMode();
+    document.getElementById("menuToggleBtn").addEventListener("click", () => {
+      menuDrawer.classList.toggle("open");
     });
 
-    function updateStrictButtonLabel() {
-      toggleStrictLockBtn.textContent = strictExactMatch ? "🎯 Exact Match: ON" : "🎯 Exact Match: OFF";
-    }
-
-    toggleStrictLockBtn.addEventListener("click", () => {
-      strictExactMatch = !strictExactMatch;
-      try { localStorage.setItem("dhamaka_strict_match", strictExactMatch ? "on" : "off"); } catch (_) {}
-      updateStrictButtonLabel();
-      showStatus(strictExactMatch ? "Exact Match सक्रिय: जस्तो भन्यो त्यस्तै आउँछ।" : "Exact Match बन्द गरियो।", true);
+    document.getElementById("startBtn").addEventListener("click", () => {
+      homeCard.style.display = "none";
+      chatCard.style.display = "flex";
+      if (!chatBox.children.length) {
+        addBubble("ai", "नमस्ते! DHAMAKA.AI तयार छ। के सोध्न चाहनुहुन्छ?");
+      }
+      msgInput.focus();
     });
 
-    document.getElementById("savePasscodeBtn").addEventListener("click", () => {
-      const newPass = appPasscodeInput.value.trim();
-      if (!newPass || newPass.length < 4) {
-        showStatus("कम्तीमा ४ अक्षर/अंकको Password / PIN राख्नुहोस्।");
-        return;
-      }
-      try { localStorage.setItem("dhamaka_security_passcode", newPass); } catch (_) {}
-      appPasscodeInput.value = "";
-      showStatus("सेक्युरिटी Password / PIN सेभ वा अपडेट भयो!", true);
+    document.getElementById("newChatBtn").addEventListener("click", () => {
+      chatBox.innerHTML = "";
+      addBubble("ai", "नयाँ च्याट सुरु भयो।");
+      homeCard.style.display = "none";
+      chatCard.style.display = "flex";
+      menuDrawer.classList.remove("open");
     });
 
-    document.getElementById("lockNowBtn").addEventListener("click", () => {
-      const savedPass = localStorage.getItem("dhamaka_security_passcode") || "";
-      if (!savedPass) {
-        showStatus("पहिले Password / PIN सेट गर्नुहोस्।");
-        return;
-      }
-      closeDrawer();
-      unlockPasscodeInput.value = "";
-      unlockPasscodeError.textContent = "";
-      passcodeLockModal.style.display = "flex";
+    document.getElementById("togglePayBtn").addEventListener("click", () => {
+      payCard.style.display = payCard.style.display === "none" ? "flex" : "none";
+      updateCalcPreview();
+      menuDrawer.classList.remove("open");
     });
 
-    document.getElementById("unlockPasscodeBtn").addEventListener("click", () => {
-      const savedPass = localStorage.getItem("dhamaka_security_passcode") || "";
-      if (unlockPasscodeInput.value.trim() === savedPass) {
-        passcodeLockModal.style.display = "none";
-        unlockPasscodeInput.value = "";
-        unlockPasscodeError.textContent = "";
-        showStatus("अनलक भयो!", true);
-      } else {
-        unlockPasscodeError.textContent = "Password / PIN मिलेन।";
-      }
+    document.getElementById("toggleApiBtn").addEventListener("click", () => {
+      apiCard.style.display = apiCard.style.display === "none" ? "flex" : "none";
+      menuDrawer.classList.remove("open");
     });
 
-    document.getElementById("clearPasscodeBtn").addEventListener("click", () => {
-      try { localStorage.removeItem("dhamaka_security_passcode"); } catch (_) {}
-      appPasscodeInput.value = "";
-      showStatus("सेक्युरिटी Password हटाइयो।", true);
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const name = document.getElementById("profileNameInput").value.trim() || "User";
+      try { localStorage.setItem("dhamaka_name", name); } catch (_) {}
+      setStatus(`नाम सेभ भयो: ${name}`);
     });
 
-    function setupContactUs() {
-      const cleanWa = String(SUPPORT_WHATSAPP_NUMBER || "").replace(/[^\d]/g, "");
-      const defaultMsg = encodeURIComponent("नमस्ते DHAMAKA.AI सपोर्ट, मलाई म्यासेज पठाउनु छ।");
-      supportEmailLink.href = `mailto:${encodeURIComponent(SUPPORT_EMAIL)}?subject=${encodeURIComponent("DHAMAKA.AI Support")}`;
-      supportWhatsappLink.href = `https://wa.me/${cleanWa}?text=${defaultMsg}`;
-    }
-
-    function toNetRemaining(grossAmount, allCharges = 0) {
-      const gross = Math.max(0, Number(grossAmount) || 0);
-      const charges = Math.max(0, Math.min(gross, Number(allCharges) || 0));
-      return Number((gross - charges).toFixed(2));
-    }
-
-    function calculateReferralNetRemaining602020(grossAmount, allCharges = 0) {
-      const netRemaining = toNetRemaining(grossAmount, allCharges);
-      return {
-        gross: Math.max(0, Number(grossAmount) || 0),
-        charges: Math.max(0, Math.min(Number(grossAmount) || 0, Number(allCharges) || 0)),
-        netRemaining,
-        ownerShare: Number((netRemaining * 0.60).toFixed(2)),
-        referrerShare: Number((netRemaining * 0.20).toFixed(2)),
-        refereeInstallShare: Number((netRemaining * 0.20).toFixed(2))
-      };
-    }
-
-    function calculateWithdrawNetRemaining2080(grossAmount, allCharges = 0) {
-      const netRemaining = toNetRemaining(grossAmount, allCharges);
-      return {
-        gross: Math.max(0, Number(grossAmount) || 0),
-        charges: Math.max(0, Math.min(Number(grossAmount) || 0, Number(allCharges) || 0)),
-        netRemaining,
-        creatorShare20: Number((netRemaining * 0.20).toFixed(2)),
-        userShare80: Number((netRemaining * 0.80).toFixed(2))
-      };
-    }
-
-    function getWithdrawRule(methodLabel) {
-      const m = String(methodLabel || "");
-      if (m.includes("BOTIM") || m.includes("AED")) {
-        return { minAmount: MIN_WITHDRAW_AED, unit: "AED", equivalentNpr: MIN_WITHDRAW_AED * NPR_PER_USD };
-      }
-      if (m.includes("USD") || m.includes("PayPal")) {
-        return { minAmount: MIN_WITHDRAW_USD, unit: "USD", equivalentNpr: MIN_WITHDRAW_USD * NPR_PER_USD };
-      }
-      return { minAmount: MIN_WITHDRAW_NPR, unit: "रु.", equivalentNpr: MIN_WITHDRAW_NPR };
-    }
-
-    let refState = {
-      myCode: "",
-      referredBy: "",
-      chainParent: "",
-      l1Count: 0,
-      l2PlusCount: 0,
-      ownerWalletNpr: 0,
-      chainWalletNpr: 0,
-      paymentMethod: "eSewa (Nepal)",
-      esewaId: "",
-      esewaLog: "हालसम्म कुनै भुक्तानी वा Withdraw रिक्वेस्ट दर्ता भएको छैन।"
-    };
-
-    try {
-      const savedRef = JSON.parse(localStorage.getItem("dhamaka_ref_chain_602020_final") || "null");
-      if (savedRef && typeof savedRef === "object") refState = { ...refState, ...savedRef };
-    } catch (_) {}
-
-    if (!refState.myCode) {
-      refState.myCode = "DMK" + Math.random().toString(36).substring(2, 7).toUpperCase();
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const incomingRef = (urlParams.get("ref") || "").trim();
-    const incomingChain = (urlParams.get("via") || "").trim();
-    const isInstallOnlyMode = urlParams.get("install") === "1";
-
-    if (incomingRef && incomingRef !== refState.myCode && !refState.referredBy) {
-      refState.referredBy = incomingRef;
-      refState.chainParent = incomingChain || "";
-      if (incomingChain && incomingChain !== incomingRef) refState.l2PlusCount += 1;
-      else refState.l1Count += 1;
-    }
-
-    function saveRefState() {
-      try { localStorage.setItem("dhamaka_ref_chain_602020_final", JSON.stringify(refState)); } catch (_) {}
-    }
-
-    const baseAppUrl = window.location.href.split("?")[0];
-    const installReferralUrl = `${baseAppUrl}?ref=${encodeURIComponent(refState.myCode)}&via=${encodeURIComponent(refState.referredBy || refState.myCode)}&install=1`;
-
-    function updateSplitPreview() {
-      const split = calculateReferralNetRemaining602020(coinAmountInput.value, platformFeeInput.value);
-      liveSplitPreview.textContent =
-        `Net Remaining: रु. ${split.netRemaining} (Gross रु. ${split.gross} - Charges रु. ${split.charges}) -> ` +
-        `Creator (60%): रु. ${split.ownerShare} | Referrer (20%): रु. ${split.referrerShare} | Installer (20%): रु. ${split.refereeInstallShare}`;
-    }
-
-    function updateWithdrawPreview() {
-      const rule = getWithdrawRule(withdrawMethodSelect.value);
-      const calc = calculateWithdrawNetRemaining2080(withdrawAmountInput.value, withdrawGatewayFeeInput.value);
-      withdrawSplitPreview.textContent =
-        `Withdraw Net Remaining: ${calc.netRemaining} ${rule.unit} (Gross ${calc.gross} - Charges ${calc.charges}) -> ` +
-        `Creator (20%): ${calc.creatorShare20} ${rule.unit} | User (80%): ${calc.userShare80} ${rule.unit}`;
-    }
-
-    function selectPresetCoinAmount(val) {
-      const num = Math.max(MIN_COIN_NPR, Math.min(MAX_COIN_NPR, Number(val) || MIN_COIN_NPR));
-      coinAmountInput.value = num;
-      updateSplitPreview();
-    }
-
-    coinAmountInput.addEventListener("input", updateSplitPreview);
-    platformFeeInput.addEventListener("input", updateSplitPreview);
-    withdrawAmountInput.addEventListener("input", updateWithdrawPreview);
-    withdrawGatewayFeeInput.addEventListener("input", updateWithdrawPreview);
-
-    function renderDynamicFieldsForMode() {
-      const mode = paymentMethodSelect.value;
-      const wMode = withdrawMethodSelect.value;
-      const isBank = mode.includes("Bank") || wMode.includes("Bank");
-
-      if (isBank) {
-        dynamicPaymentFieldsBox.innerHTML =
-          `<input type="text" id="bankHolderNameInput" placeholder="बैंकवालाको नाम (Account Holder Name)" />` +
-          `<input type="text" id="bankNameInput" placeholder="कुन बैंक हो? (Bank Name)" />` +
-          `<input type="text" id="bankAccountNumInput" placeholder="अकाउन्ट नम्बर वा अकाउन्ट खोल्दा युज भएको फोन नम्बर" />`;
-        return;
-      }
-
-      if (mode.includes("Khalti") || wMode.includes("Khalti")) {
-        dynamicPaymentFieldsBox.innerHTML =
-          `<input type="text" id="khaltiNumberInput" placeholder="खल्ती नम्बर / Khalti ID" />`;
-        return;
-      }
-
-      if (mode.includes("BOTIM") || wMode.includes("BOTIM")) {
-        dynamicPaymentFieldsBox.innerHTML =
-          `<input type="text" id="botimNumberInput" placeholder="BOTIM नम्बर" />`;
-        return;
-      }
-
-      if (mode.includes("PayPal") || wMode.includes("PayPal")) {
-        dynamicPaymentFieldsBox.innerHTML =
-          `<input type="text" id="paypalIdInput" placeholder="PayPal ID / PayPal Email" />`;
-        return;
-      }
-
-      const safeId = String(refState.esewaId || "").replace(/"/g, "&quot;");
-      dynamicPaymentFieldsBox.innerHTML =
-        `<input type="text" id="esewaMerchantIdInput" placeholder="eSewa नम्बर / eSewa ID" value="${safeId}" />`;
-    }
-
-    paymentMethodSelect.addEventListener("change", () => {
-      withdrawMethodSelect.value =
-        paymentMethodSelect.value === "Khalti (Nepal)" ? "Khalti Wallet (NPR)" :
-        paymentMethodSelect.value === "Bank Account" ? "Bank Account (NPR)" :
-        paymentMethodSelect.value === "BOTIM (AED)" ? "BOTIM (AED)" :
-        paymentMethodSelect.value === "PayPal (USD)" ? "PayPal / USD (USD)" :
-        "eSewa Wallet (NPR)";
-      renderDynamicFieldsForMode();
-      updateWithdrawPreview();
-    });
-
-    withdrawMethodSelect.addEventListener("change", () => {
-      renderDynamicFieldsForMode();
-      updateWithdrawPreview();
-    });
-
-    document.getElementById("saveCreatorPaymentConfigBtn").addEventListener("click", async () => {
-      activeBackendUrl = normalizeBackendBase(backendApiEndpointInput.value);
-      creatorReceivingAccount = creatorReceivingIdInput.value.trim();
-      try {
-        localStorage.setItem("dhamaka_backend_url_v1", activeBackendUrl);
-        localStorage.setItem("dhamaka_creator_receiving_v1", creatorReceivingAccount);
-      } catch (_) {}
-
-      if (activeBackendUrl) {
-        try {
-          await callBackendPaymentEndpoint("/config", {
-            action: "save_creator_receiving",
-            country: countrySelect.value,
-            method: paymentMethodSelect.value
-          });
-          showStatus("ब्याकएन्ड URL र रिसिभिङ खाता सर्भरमा सेभ भयो!", true);
-          return;
-        } catch (err) {
-          showStatus(`लोकलमा सेभ भयो, तर ब्याकएन्ड जाँचमा त्रुटि: ${err.message}`);
-          return;
-        }
-      }
-      showStatus("पेमेन्ट सेटिङ सुरक्षित भयो!", true);
-    });
-
-    function renderReferralUI() {
-      shareLinkInput.value = installReferralUrl;
-      myRefLinkInput.value = installReferralUrl;
-      shareQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(installReferralUrl)}`;
-      const refLine = refState.referredBy ? `Referred by: ${refState.referredBy}` : "Direct user";
-      referralChainSummary.innerHTML =
-        `Your Code: <strong>${refState.myCode}</strong> (${refLine})<br />` +
-        `L1: ${refState.l1Count} | L2+: ${refState.l2PlusCount}<br />` +
-        `Creator (60%): <strong>रु. ${refState.ownerWalletNpr}</strong> | Ref+Inst (20%+20%): <strong>रु. ${refState.chainWalletNpr}</strong>`;
-      esewaActivityLog.textContent = refState.esewaLog || "हालसम्म कुनै भुक्तानी वा Withdraw रिक्वेस्ट दर्ता भएको छैन।";
-      renderDynamicFieldsForMode();
-      updateSplitPreview();
-      updateWithdrawPreview();
-    }
-
-    saveRefState();
-    renderReferralUI();
-
-    document.getElementById("downloadAppBtn").addEventListener("click", () => {
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "DHAMAKA-AI-App.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      appendCreatorHistoryEvent({
-        type: "APP_DOWNLOAD_INSTALL",
-        user: localStorage.getItem("dhamaka_logged_in_user") || refState.myCode,
-        referredBy: refState.referredBy || "Direct",
-        ownerShare: 0,
-        referrerShare: 0,
-        refereeShare: 0,
-        detail: "DHAMAKA-AI-App.html डाउनलोड/इन्स्टल गरियो"
-      });
-      showStatus("DHAMAKA-AI-App.html डाउनलोड भयो!", true);
-    });
-
-    function todayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function loadCredits() {
-      try {
-        const raw = JSON.parse(localStorage.getItem("dhamaka_credits_state_300") || "null");
-        const today = todayKey();
-        if (!raw || raw.date !== today) {
-          const fresh = { date: today, credits: DAILY_CREDITS };
-          localStorage.setItem("dhamaka_credits_state_300", JSON.stringify(fresh));
-          return fresh.credits;
-        }
-        return Number(raw.credits) || 0;
-      } catch (_) {
-        return DAILY_CREDITS;
-      }
-    }
-
-    let currentCredits = loadCredits();
-
-    function syncCreditsUI() {
-      currentCredits = Math.max(0, currentCredits);
-      try {
-        localStorage.setItem("dhamaka_credits_state_300", JSON.stringify({ date: todayKey(), credits: currentCredits }));
-      } catch (_) {}
-      const used = Math.max(0, DAILY_CREDITS - currentCredits);
-      const pct = Math.min(100, (currentCredits / DAILY_CREDITS) * 100);
-      sideCreditText.textContent = `${currentCredits} Coins (रु. ${currentCredits})`;
-      topCreditsPill.textContent = `⚡ ${currentCredits} Coins`;
-      sideCreditMeter.style.width = `${pct}%`;
-      sideCreditBreakdown.innerHTML =
-        `दैनिक आधार: ${DAILY_CREDITS} Coins (Used: ${used}) • 1 Coin = रु. 1<br />` +
-        `Chat: ${COST_CHAT} | 10s 3D Video/Script: ${COST_SCENE} | Photo Edit: ${COST_PHOTO}`;
-    }
-
-    function spendCredits(cost) {
-      currentCredits = loadCredits();
-      if (currentCredits < cost) {
-        showStatus(`कोइन पुगेन (बाँकी: ${currentCredits}, आवश्यक: ${cost})।`);
-        syncCreditsUI();
-        return false;
-      }
-      currentCredits -= cost;
-      syncCreditsUI();
-      return true;
-    }
-
-    document.getElementById("submitCoinOrderBtn").addEventListener("click", async () => {
-      const amount = Number(coinAmountInput.value);
-      const charges = Math.max(0, Number(platformFeeInput.value) || 0);
-      const txn = esewaTxnInput.value.trim();
-      const method = paymentMethodSelect.value;
-
-      if (!Number.isFinite(amount) || amount < MIN_COIN_NPR || amount > MAX_COIN_NPR) {
-        showStatus(`कोइन खरिद रकम न्यूनतम रु. ${MIN_COIN_NPR} देखि अधिकतम रु. ${MAX_COIN_NPR} भित्र हुनुपर्छ।`);
-        return;
-      }
-      if (!txn) {
-        showStatus("कृपया Payment Reference / Khalti pidx / Transaction ID लेख्नुहोस्।");
-        return;
-      }
-
-      const split = calculateReferralNetRemaining602020(amount, charges);
-      try {
-        await callBackendPaymentEndpoint("/topup", {
-          type: "topup",
-          country: countrySelect.value,
-          method,
-          txn,
-          split,
-          code: refState.myCode,
-          referredBy: refState.referredBy
-        });
-      } catch (err) {
-        showStatus(err.message);
-        return;
-      }
-
-      currentCredits += amount;
-      syncCreditsUI();
-      refState.ownerWalletNpr = Number((refState.ownerWalletNpr + split.ownerShare).toFixed(2));
-      refState.chainWalletNpr = Number((refState.chainWalletNpr + split.referrerShare + split.refereeInstallShare).toFixed(2));
-      refState.esewaLog =
-        `Top-up (${method}): Net रु. ${split.netRemaining} -> Creator 60%: रु. ${split.ownerShare} | Referrer 20%: रु. ${split.referrerShare} | Installer 20%: रु. ${split.refereeInstallShare} | Txn: ${txn}`;
-      esewaTxnInput.value = "";
-      saveRefState();
-      renderReferralUI();
-
-      appendCreatorHistoryEvent({
-        type: "COIN_PLAN_BUY",
-        user: localStorage.getItem("dhamaka_logged_in_user") || refState.myCode,
-        planName: `Coin Pack (रु. ${amount})`,
-        coins: amount,
-        grossAmount: split.gross,
-        charges: split.charges,
-        netRemaining: split.netRemaining,
-        ownerShare: split.ownerShare,
-        referrerShare: split.referrerShare,
-        refereeShare: split.refereeInstallShare,
-        referredBy: refState.referredBy || "Direct",
-        detail: `${method} बाट कोइन किनेको (Net रु. ${split.netRemaining})`
-      });
-
-      showStatus(`+${amount} Coins थपियो!`, true);
-    });
-
-    document.getElementById("submitWithdrawBtn").addEventListener("click", async () => {
-      const wMethod = withdrawMethodSelect.value;
-      const rule = getWithdrawRule(wMethod);
-      const wAmt = Number(withdrawAmountInput.value);
-      const allCharges = Math.max(0, Number(withdrawGatewayFeeInput.value) || 0);
-
-      let destination = "";
-      let bankDetails = null;
-
-      if (wMethod.includes("Bank")) {
-        const holderName = (document.getElementById("bankHolderNameInput")?.value || "").trim();
-        const bankName = (document.getElementById("bankNameInput")?.value || "").trim();
-        const bankAccNum = (document.getElementById("bankAccountNumInput")?.value || "").trim();
-        if (!holderName || !bankName || !bankAccNum) {
-          showStatus("बैंकवालाको नाम, कुन बैंक हो, र अकाउन्ट नम्बर वा अकाउन्ट खोल्दा युज भएको फोन नम्बर सबै भर्नुहोस्।");
-          return;
-        }
-        bankDetails = { holderName, bankName, bankAccNum };
-        destination = `${holderName} | ${bankName} | ${bankAccNum}`;
-      } else if (wMethod.includes("Khalti")) {
-        destination = (document.getElementById("khaltiNumberInput")?.value || "").trim();
-        if (!destination) { showStatus("कृपया खल्ती नम्बर / Khalti ID लेख्नुहोस्।"); return; }
-      } else if (wMethod.includes("BOTIM")) {
-        destination = (document.getElementById("botimNumberInput")?.value || "").trim();
-        if (!destination) { showStatus("कृपया BOTIM नम्बर लेख्नुहोस्।"); return; }
-      } else if (wMethod.includes("PayPal")) {
-        destination = (document.getElementById("paypalIdInput")?.value || "").trim();
-        if (!destination) { showStatus("कृपया PayPal ID लेख्नुहोस्।"); return; }
-      } else {
-        destination = (document.getElementById("esewaMerchantIdInput")?.value || refState.esewaId || "").trim();
-        if (!destination) { showStatus("कृपया eSewa नम्बर / eSewa ID लेख्नुहोस्।"); return; }
-      }
-
-      const calc = calculateWithdrawNetRemaining2080(wAmt, allCharges);
-      if (!Number.isFinite(calc.netRemaining) || calc.netRemaining < rule.minAmount) {
-        showStatus(`सबै चार्ज कटाएपछि Net Remaining कम्तीमा ${rule.minAmount} ${rule.unit} हुनुपर्छ।`);
-        return;
-      }
-
-      const nprEquivalent = rule.unit === "रु." ? calc.gross : Number((calc.gross * NPR_PER_USD).toFixed(2));
-      const totalAvailableNpr = Number((refState.ownerWalletNpr + refState.chainWalletNpr).toFixed(2));
-      if (nprEquivalent > totalAvailableNpr) {
-        showStatus(`उपलब्ध वालेट (रु. ${totalAvailableNpr}) भन्दा बढी रकम Withdraw गर्न मिल्दैन।`);
-        return;
-      }
-
-      try {
-        await callBackendPaymentEndpoint("/withdraw", {
-          type: "withdraw",
-          country: countrySelect.value,
-          method: wMethod,
-          destination,
-          bankDetails,
-          grossAmount: calc.gross,
-          charges: calc.charges,
-          netRemaining: calc.netRemaining,
-          creatorShare20: calc.creatorShare20,
-          userShare80: calc.userShare80,
-          unit: rule.unit,
-          code: refState.myCode,
-          referredBy: refState.referredBy
-        });
-      } catch (err) {
-        showStatus(err.message);
-        return;
-      }
-
-      if (nprEquivalent <= refState.chainWalletNpr) {
-        refState.chainWalletNpr = Number((refState.chainWalletNpr - nprEquivalent).toFixed(2));
-      } else {
-        const rem = Number((nprEquivalent - refState.chainWalletNpr).toFixed(2));
-        refState.chainWalletNpr = 0;
-        refState.ownerWalletNpr = Number((refState.ownerWalletNpr - rem).toFixed(2));
-      }
-
-      refState.esewaLog =
-        `Withdraw (${wMethod}): Net ${calc.netRemaining} ${rule.unit} -> Creator (20%): ${calc.creatorShare20} ${rule.unit} | User (80%): ${calc.userShare80} ${rule.unit}`;
-      withdrawAmountInput.value = "";
-      saveRefState();
-      renderReferralUI();
-
-      appendCreatorHistoryEvent({
-        type: "WITHDRAW",
-        user: localStorage.getItem("dhamaka_logged_in_user") || refState.myCode,
-        method: wMethod,
-        destination,
-        grossAmount: calc.gross,
-        charges: calc.charges,
-        netRemaining: calc.netRemaining,
-        unit: rule.unit,
-        ownerShare: calc.creatorShare20,
-        userShare80: calc.userShare80,
-        referrerShare: 0,
-        refereeShare: 0,
-        referredBy: refState.referredBy || "Direct",
-        detail: `${wMethod} Withdraw: Net ${calc.netRemaining} ${rule.unit} (Creator 20%: ${calc.creatorShare20}, User 80%: ${calc.userShare80})`
-      });
-
-      showStatus(`Withdraw दर्ता भयो! Creator (20%): ${calc.creatorShare20} ${rule.unit}, User (80%): ${calc.userShare80} ${rule.unit}`, true);
-    });
-
-    function copyRefLink() {
-      navigator.clipboard?.writeText(installReferralUrl);
-      appendCreatorHistoryEvent({
-        type: "REFERRAL_SHARE",
-        user: localStorage.getItem("dhamaka_logged_in_user") || refState.myCode,
-        refCode: refState.myCode,
-        referredBy: refState.referredBy || "Direct",
-        ownerShare: 0,
-        referrerShare: 0,
-        refereeShare: 0,
-        detail: `Referral Link कपि गरियो (${refState.myCode})`
-      });
-      showStatus("रेफरल लिङ्क कपि भयो!", true);
-    }
-    document.getElementById("copyShareLinkBtn").addEventListener("click", copyRefLink);
-    document.getElementById("copyRefLinkBtn").addEventListener("click", copyRefLink);
-
-    document.getElementById("copyInviteMsgBtn").addEventListener("click", () => {
-      const inviteText = `DHAMAKA.AI इन्स्टल गर्न तलको लिङ्क खोल्नुहोस्: ${installReferralUrl}`;
-      navigator.clipboard?.writeText(inviteText);
-      showStatus("निमन्त्रणा म्यासेज कपि भयो!", true);
-    });
-
-    function checkLoginRequirement() {
-      if (isInstallOnlyMode) {
-        loginGateModal.style.display = "none";
-        return;
-      }
-      const loggedUser = localStorage.getItem("dhamaka_logged_in_user") || "";
-      if (!loggedUser) {
-        loginGateModal.style.display = "flex";
-        loginNameInput.value = localStorage.getItem("dhamaka_profile_name") || "";
-        loginPhoneInput.value = localStorage.getItem("dhamaka_profile_phone") || "";
-        loginEmailInput.value = localStorage.getItem("dhamaka_profile_email") || "";
-      } else {
-        loginGateModal.style.display = "none";
-      }
-    }
-
-    document.getElementById("submitLoginBtn").addEventListener("click", () => {
-      const name = loginNameInput.value.trim().replace(/[<>]/g, "") || "User";
-      const phone = loginPhoneInput.value.trim().replace(/[<>]/g, "");
-      const email = loginEmailInput.value.trim().replace(/[<>]/g, "");
-
-      if (!phone && !email) {
-        loginGateError.textContent = "कृपया फोन नम्बर वा इमेल मध्ये कम्तीमा एउटा राख्नुहोस्।";
-        return;
-      }
-
-      const contactKey = phone || email;
-      localStorage.setItem("dhamaka_logged_in_user", contactKey);
-      localStorage.setItem("dhamaka_profile_name", name);
-      if (phone) localStorage.setItem("dhamaka_profile_phone", phone);
-      if (email) localStorage.setItem("dhamaka_profile_email", email);
-
-      let userRegistry = [];
-      try { userRegistry = JSON.parse(localStorage.getItem("dhamaka_user_registry_v1") || "[]"); } catch (_) {}
-      if (!Array.isArray(userRegistry)) userRegistry = [];
-      const existingIdx = userRegistry.findIndex((u) => (phone && u.phone === phone) || (email && u.email === email));
-      const userRecord = {
-        name,
-        phone,
-        email,
-        referredBy: refState.referredBy || "Direct",
-        active: true,
-        updatedAt: new Date().toLocaleString()
-      };
-      if (existingIdx >= 0) userRegistry[existingIdx] = userRecord;
-      else userRegistry.unshift(userRecord);
-      try { localStorage.setItem("dhamaka_user_registry_v1", JSON.stringify(userRegistry.slice(-300))); } catch (_) {}
-
-      appendCreatorHistoryEvent({
-        type: "LOGIN_INSTALL",
-        user: contactKey,
-        name,
-        phone,
-        email,
-        referredBy: refState.referredBy || "Direct",
-        ownerShare: 0,
-        referrerShare: 0,
-        refereeShare: 0,
-        detail: "प्रयोगकर्ता लगइन/इन्स्टल भयो"
-      });
-
-      loginGateError.textContent = "";
-      loginGateModal.style.display = "none";
-      loadProfile();
-      showStatus(`स्वागत छ, ${name}! लगइन सफल भयो।`, true);
-    });
-
-    let sessions = [];
-    try {
-      sessions = JSON.parse(localStorage.getItem("dhamaka_sessions_final") || "[]");
-      if (!Array.isArray(sessions)) sessions = [];
-    } catch (_) {
-      sessions = [];
-    }
-    let activeSessionId = localStorage.getItem("dhamaka_active_session_final") || "";
-    let attachments = [];
-    let chatStarted = false;
-
-    function enterChatView() {
-      chatStarted = true;
-      homeWelcomeSection.style.display = "none";
-      chatStreamCard.style.display = "flex";
-    }
-
-    function showHomeView() {
-      chatStarted = false;
-      homeWelcomeSection.style.display = "flex";
-      chatStreamCard.style.display = "none";
-    }
-
-    startChatBtn.addEventListener("click", () => {
-      enterChatView();
-      renderStream();
-      mainInput.focus();
-    });
-
-    function createNewSession() {
-      const id = "s_" + Date.now();
-      const session = {
-        id,
-        title: "नयाँ च्याट",
-        updatedAt: Date.now(),
-        messages: [
-          {
-            role: "ai",
-            text: "नमस्ते! DHAMAKA.AI तयार छ। जस्तो निर्देशन दिनुहुन्छ, त्यस्तै सटिक उत्तर, फोटो एडिट, वा 10s 3D भिडियो दिन्छु।"
-          }
-        ]
-      };
-      sessions.unshift(session);
-      activeSessionId = id;
-      saveSessions();
-      showHomeView();
-      renderStream();
-      renderHistoryList();
-    }
-
-    function saveSessions() {
-      const trimmed = sessions.slice(0, 20).map((s) => ({
-        ...s,
-        messages: (s.messages || []).slice(-30).map((m) => ({
-          role: m.role,
-          text: m.text || "",
-          attachedNames: m.attachedNames || [],
-          imageDataUrl: m.imageDataUrl && m.imageDataUrl.length < 1800000 ? m.imageDataUrl : "",
-          videoUrl: m.videoUrl || ""
-        }))
-      }));
-      try {
-        localStorage.setItem("dhamaka_sessions_final", JSON.stringify(trimmed));
-        localStorage.setItem("dhamaka_active_session_final", activeSessionId);
-      } catch (_) {}
-    }
-
-    function getActiveSession() {
-      let s = sessions.find((item) => item.id === activeSessionId);
-      if (!s) {
-        createNewSession();
-        s = sessions[0];
-      }
-      return s;
-    }
-
-    function closeDrawer() {
-      sideDrawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-    }
-
-    document.getElementById("openMenuDrawerBtn").addEventListener("click", () => {
-      sideDrawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-    });
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-
-    document.getElementById("drawerNewChatBtn").addEventListener("click", () => {
-      createNewSession();
-      closeDrawer();
-    });
-
-    document.getElementById("drawerChatsListBtn").addEventListener("click", () => {
-      drawerChatsBox.style.display = drawerChatsBox.style.display === "none" ? "block" : "none";
-      renderHistoryList();
-    });
-
-    document.getElementById("drawerPayWithdrawBtn").addEventListener("click", () => {
-      esewaCard.style.display = esewaCard.style.display === "none" ? "flex" : "none";
-      closeDrawer();
-    });
-
-    document.getElementById("drawerShareBtn").addEventListener("click", () => {
-      shareCard.style.display = shareCard.style.display === "none" ? "flex" : "none";
-      closeDrawer();
-    });
-
-    function computeInitials(name) {
-      const parts = String(name || "CB").trim().split(/\s+/).filter(Boolean);
-      if (!parts.length) return "CB";
-      return parts.slice(0, 2).map((p) => p[0].toUpperCase()).join("");
-    }
-
-    function applyProfileAvatar(photoDataUrl, nameText) {
-      sideAvatar.innerHTML = "";
-      if (photoDataUrl) {
-        const img = document.createElement("img");
-        img.src = photoDataUrl;
-        img.alt = "Profile Photo";
-        img.style.width = "100%";
-        img.style.height = "100%";
-        img.style.objectFit = "cover";
-        img.style.borderRadius = "50%";
-        sideAvatar.appendChild(img);
-      } else {
-        sideAvatar.textContent = computeInitials(nameText);
-      }
-    }
-
-    function loadProfile() {
-      const savedName = localStorage.getItem("dhamaka_profile_name") || "Chandra Shikhar Bhatt";
-      const savedPhone = localStorage.getItem("dhamaka_profile_phone") || "";
-      const savedEmail = localStorage.getItem("dhamaka_profile_email") || "";
-      const savedPhoto = localStorage.getItem("dhamaka_profile_photo") || "";
-
-      sideProfileName.textContent = savedName;
-      const metaParts = [savedPhone, savedEmail].filter(Boolean);
-      sideProfileContactMeta.textContent = metaParts.length ? metaParts.join(" • ") : "Phone • Email";
-
-      sideNameInput.value = savedName;
-      sidePhoneInput.value = savedPhone;
-      sideEmailInput.value = savedEmail;
-      applyProfileAvatar(savedPhoto, savedName);
-    }
-
-    document.getElementById("pickSidePhotoBtn").addEventListener("click", () => sidePhotoInput.click());
-
-    sidePhotoInput.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      e.target.value = "";
-      if (!file || !file.type.startsWith("image/")) {
-        showStatus("कृपया मान्य फोटो फाइल छान्नुहोस्।");
-        return;
-      }
-      const dataUrl = await readFileAsDataUrl(file);
-      if (dataUrl.length > 1800000) {
-        showStatus("फोटो अलि ठूलो भयो; सानो फोटो छान्नुहोस्।");
-        return;
-      }
-      try { localStorage.setItem("dhamaka_profile_photo", dataUrl); } catch (_) {}
-      loadProfile();
-      showStatus("प्रोफाइल फोटो अपडेट भयो!", true);
-    });
-
-    document.getElementById("sideSaveNameBtn").addEventListener("click", () => {
-      const cleanedName = sideNameInput.value.trim().replace(/[<>]/g, "") || "Chandra Shikhar Bhatt";
-      const cleanedPhone = sidePhoneInput.value.trim().replace(/[<>]/g, "");
-      const cleanedEmail = sideEmailInput.value.trim().replace(/[<>]/g, "");
-      try {
-        localStorage.setItem("dhamaka_profile_name", cleanedName);
-        localStorage.setItem("dhamaka_profile_phone", cleanedPhone);
-        localStorage.setItem("dhamaka_profile_email", cleanedEmail);
-      } catch (_) {}
-      loadProfile();
-      showStatus("प्रोफाइल विवरण सेभ भयो!", true);
-    });
-
-    let savedKey = "";
-    try { savedKey = localStorage.getItem("dhamaka_gemini_key") || ""; } catch (_) {}
-    if (savedKey) apiKeyInput.value = savedKey;
-
-    document.getElementById("saveKeyBtn").addEventListener("click", () => {
-      const val = apiKeyInput.value.trim();
-      if (!val) {
-        showStatus("कृपया Gemini API Key राख्नुहोस्।");
-        return;
-      }
-      try { localStorage.setItem("dhamaka_gemini_key", val); } catch (_) {}
+    document.getElementById("saveApiBtn").addEventListener("click", () => {
+      const k = document.getElementById("apiKeyInput").value.trim();
+      if (!k) { setStatus("कृपया API Key राख्नुहोस्।"); return; }
+      try { localStorage.setItem("dhamaka_key", k); } catch (_) {}
       apiCard.style.display = "none";
-      showStatus("API Key सेभ भयो!", true);
+      setStatus("API Key सेभ भयो।");
     });
 
-    document.getElementById("forgetKeyBtn").addEventListener("click", () => {
-      try { localStorage.removeItem("dhamaka_gemini_key"); } catch (_) {}
-      apiKeyInput.value = "";
-      showStatus("API Key हटाइयो।", true);
-    });
+    document.getElementById("grossInput").addEventListener("input", updateCalcPreview);
+    document.getElementById("feeInput").addEventListener("input", updateCalcPreview);
 
-    function getApiKey() {
-      let stored = "";
-      try { stored = localStorage.getItem("dhamaka_gemini_key") || ""; } catch (_) {}
-      const key = (stored || apiKeyInput.value || "").trim();
-      if (!key) {
-        apiCard.style.display = "flex";
-        showStatus("कृपया API Key राख्नुहोस्।");
-        return null;
-      }
-      return key;
-    }
-
-    plusBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      plusMenu.classList.toggle("open");
-    });
-    document.addEventListener("click", () => plusMenu.classList.remove("open"));
-
-    const cameraInput = document.getElementById("cameraInput");
-    const photoInput = document.getElementById("photoInput");
-    const videoInput = document.getElementById("videoInput");
-    const fileInput = document.getElementById("fileInput");
-
-    document.getElementById("pickCameraBtn").addEventListener("click", () => cameraInput.click());
-    document.getElementById("pickPhotoBtn").addEventListener("click", () => photoInput.click());
-    document.getElementById("pickVideoBtn").addEventListener("click", () => videoInput.click());
-    document.getElementById("pickFileBtn").addEventListener("click", () => fileInput.click());
-
-    function readFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(String(r.result || ""));
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-    }
-
-    async function handleIncomingFiles(fileList) {
-      const files = Array.from(fileList || []);
-      for (const f of files) {
-        if (attachments.length >= MAX_ATTACHMENTS) {
-          showStatus(`अधिकतम ${MAX_ATTACHMENTS} वटा फाइल मात्र जोड्न मिल्छ।`);
-          break;
-        }
-        if (f.size > MAX_FILE_BYTES) {
-          showStatus(`"${f.name}" १२ MB भन्दा ठूलो छ।`);
-          continue;
-        }
-        const dataUrl = await readFileAsDataUrl(f);
-        const base64 = dataUrl.split(",")[1] || "";
-        const mimeType = f.type || "application/octet-stream";
-        attachments.push({
-          name: f.name,
-          mimeType,
-          base64,
-          dataUrl,
-          isImage: mimeType.startsWith("image/")
-        });
-      }
-      renderAttachments();
-    }
-
-    cameraInput.addEventListener("change", async (e) => { await handleIncomingFiles(e.target.files); e.target.value = ""; });
-    photoInput.addEventListener("change", async (e) => { await handleIncomingFiles(e.target.files); e.target.value = ""; });
-    videoInput.addEventListener("change", async (e) => { await handleIncomingFiles(e.target.files); e.target.value = ""; });
-    fileInput.addEventListener("change", async (e) => { await handleIncomingFiles(e.target.files); e.target.value = ""; });
-
-    function renderAttachments() {
-      attachmentsStrip.innerHTML = "";
-      if (!attachments.length) {
-        attachmentsStrip.classList.remove("has-items");
+    document.getElementById("addCoinBtn").addEventListener("click", () => {
+      const gross = Number(document.getElementById("grossInput").value) || 0;
+      const fee = Math.max(0, Math.min(gross, Number(document.getElementById("feeInput").value) || 0));
+      if (gross < 100 || gross > 5000) {
+        setStatus("कोइन रकम रु. 100 देखि रु. 5,000 भित्र हुनुपर्छ।");
         return;
       }
-      attachmentsStrip.classList.add("has-items");
-      attachments.forEach((att, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "att-chip";
-        if (att.isImage) {
-          const thumb = document.createElement("img");
-          thumb.src = att.dataUrl;
-          thumb.alt = att.name;
+      const net = gross - fee;
+      coins += gross;
+      walletNpr += Number((net * 0.6).toFixed(2));
+      updateBadge();
+      updateCalcPreview();
+      setStatus(`+${gross} Coins थपियो! Net रु. ${net} बाट Creator 60%: रु. ${(net*0.6).toFixed(2)}`);
+    });
+
+    document.getElementById("withdrawBtn").addEventListener("click", () => {
+      const method = document.getElementById("payMethodSelect").value;
+      const acc = document.getElementById("accountDetailInput").value.trim();
+      const gross = Number(document.getElementById("grossInput").value) || 0;
+      const fee = Math.max(0, Math.min(gross, Number(document.getElementById("feeInput").value) || 0));
+      const net = gross - fee;
+      const minReq = method.includes("BOTIM") ? 100 : method.includes("PayPal") ? 10 : 1000;
+      const unit = method.includes("BOTIM") ? "AED" : method.includes("PayPal") ? "USD" : "रु.";
+
+      if (!acc) { setStatus("कृपया खाता वा नम्बरको विवरण भर्नुहोस्।"); return; }
+      if (net < minReq) { setStatus(`विथड्रको Net रकम कम्तीमा ${minReq} ${unit} हुनुपर्छ।`); return; }
+
+      setStatus(`Withdraw (${method}): Net ${net} ${unit} -> Creator 20%: ${(net*0.2).toFixed(2)} ${unit}, User 80%: ${(net*0.8).toFixed(2)} ${unit}`);
+    });
+
+    async function sendMessage() {
+      const text = msgInput.value.trim();
+      if (!text) { setStatus("कृपया म्यासेज लेख्नुहोस्।"); return; }
+      if (coins < 5) { setStatus("कोइन पुगेन।"); return; }
+
+      homeCard.style.display = "none";
+      chatCard.style.display = "flex";
+      addBubble("user", text);
+      msgInput.value = "";
+      coins -= 5;
+      updateBadge();
+      setStatus("");
+
+      let key = "";
+      try { key = localStorage.getItem("dhamaka_key") || ""; } catch (_) {}
+
+      if (!key) {
+        addBubble("ai", "API Key सेट भएको छैन। Menu -> Gemini API Key मा गएर Key राख्नुहोस्। अहिलेको म्यासेज: " + text);
+        return;
+      }
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text }] }] })
+          }
+        );
+        const data = await res.json();
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "जवाफ आएन।";
+        addBubble("ai", reply);
+      } catch (e) {
+        addBubble("ai", "नेटवर्क वा API त्रुटि: " + e.message);
+      }
+    }
+
+    document.getElementById("sendBtn").addEventListener("click", sendMessage);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); sendMessage(); }
+    });
+
+    try {
+      const savedName = localStorage.getItem("dhamaka_name");
+      if (savedName) document.getElementById("profileNameInput").value = savedName;
+    } catch (_) {}
+    updateBadge();
+    updateCalcPreview();
+  </script>
+</body>
+</html>
