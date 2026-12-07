@@ -8,15 +8,15 @@
   "theme_color": "#131314",
   "icons": [
     {
-      "src": "https://bhattchandrasekhar444-dev.github.io/DHAMAKA-3D-MAKER/",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23131314'/%3E%3Cpolygon points='58,54 76,34 96,52 116,34 134,54 126,72 66,72' fill='%23fdd663'/%3E%3Ctext x='96' y='136' font-size='78' font-weight='bold' text-anchor='middle' fill='%238ab4f8'%3ED%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "https://bhattchandrasekhar444-dev.github.io/DHAMAKA-3D-MAKER/",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23131314'/%3E%3Cpolygon points='154,144 202,90 256,138 310,90 358,144 336,192 176,192' fill='%23fdd663'/%3E%3Ctext x='256' y='362' font-size='208' font-weight='bold' text-anchor='middle' fill='%238ab4f8'%3ED%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
