@@ -55,10 +55,11 @@
       color: #0b1426;
       border: none; border-radius: 999px; padding: 16px 48px;
       font-weight: 900; font-size: 1.32rem; letter-spacing: 0.4px; cursor: pointer;
-      box-shadow: 0 10px 28px rgba(102, 157, 246, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 28px rgba(102, 157, 246, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.45);
       transition: transform 0.14s, filter 0.15s;
+      z-index: 2;
     }
-    .btn-start-big:hover { filter: brightness(1.05); }
+    .btn-start-big:hover { filter: brightness(1.06); }
     .btn-start-big:active { transform: translateY(2px); }
 
     .drawer {
@@ -103,31 +104,94 @@
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .home-3d-stage {
-      background: radial-gradient(circle at 50% 25%, rgba(138, 180, 248, 0.14), var(--surface) 70%);
+      position: relative; overflow: hidden;
+      background: var(--surface);
       border: 1px solid var(--border); border-radius: 28px;
-      min-height: 64vh; padding: 36px 20px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 28px;
+      min-height: 66vh; padding: 34px 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 26px;
       text-align: center;
     }
+    .heavy-shine-bg {
+      position: absolute; top: 50%; left: 50%;
+      width: 340px; height: 340px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255, 240, 170, 0.42) 0%, rgba(138, 180, 248, 0.34) 36%, rgba(66, 133, 244, 0.14) 62%, transparent 76%);
+      filter: blur(22px);
+      pointer-events: none;
+      z-index: 0;
+      animation: heavyPulse 3.2s ease-in-out infinite alternate;
+    }
+    .heavy-rays {
+      position: absolute; top: 50%; left: 50%;
+      width: 380px; height: 380px;
+      transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 232, 133, 0.20) 0deg 10deg,
+        rgba(138, 180, 248, 0.16) 10deg 22deg,
+        transparent 22deg 36deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 18%, transparent 70%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 18%, transparent 70%);
+      filter: blur(6px);
+      pointer-events: none;
+      z-index: 0;
+      animation: raySpin 24s linear infinite;
+    }
+    @keyframes heavyPulse {
+      0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+    }
+    @keyframes raySpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
     .brand-3d-title {
+      position: relative; z-index: 2;
       font-size: 2.25rem; font-weight: 900; letter-spacing: 0.6px;
       background: linear-gradient(180deg, #ffffff 0%, #8ab4f8 55%, #4285f4 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 6px 14px rgba(66, 133, 244, 0.35));
+      filter: drop-shadow(0 6px 16px rgba(66, 133, 244, 0.45));
     }
-    .logo-3d-orb {
-      width: 152px; height: 152px; border-radius: 50%; overflow: hidden;
-      background: linear-gradient(145deg, #2b303a, #17191e);
-      border: 3px solid rgba(138, 180, 248, 0.55);
-      color: var(--text); display: flex; align-items: center; justify-content: center;
-      font-size: 2.6rem; font-weight: 900;
+
+    .d-crown-hero {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin-top: 6px;
+    }
+    .crown-3d-badge {
+      width: 82px; height: 48px;
+      margin-bottom: -14px;
+      z-index: 3;
+      filter:
+        drop-shadow(0 6px 14px rgba(253, 214, 99, 0.75))
+        drop-shadow(0 0 22px rgba(255, 224, 102, 0.55));
+      transform: perspective(400px) rotateX(12deg);
+    }
+    .letter-d-3d {
+      width: 156px; height: 156px;
+      border-radius: 38px;
+      background: linear-gradient(155deg, #323946 0%, #191c22 58%, #0f1115 100%);
+      border: 2px solid rgba(255, 232, 133, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5.2rem; font-weight: 950; line-height: 1;
+      background-clip: padding-box;
       box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.55),
-        0 0 28px rgba(138, 180, 248, 0.22),
-        inset 0 4px 10px rgba(255, 255, 255, 0.22);
-      transform: perspective(600px) rotateX(6deg);
+        0 20px 42px rgba(0, 0, 0, 0.7),
+        0 0 36px rgba(138, 180, 248, 0.42),
+        0 0 54px rgba(253, 214, 99, 0.24),
+        inset 0 4px 12px rgba(255, 255, 255, 0.25),
+        inset 0 -8px 16px rgba(0, 0, 0, 0.65);
+      transform: perspective(650px) rotateX(8deg) rotateY(-4deg);
     }
-    .logo-3d-orb img { width: 100%; height: 100%; object-fit: cover; }
+    .letter-d-3d span {
+      background: linear-gradient(180deg, #ffffff 0%, #ffe680 34%, #8ab4f8 78%, #3b78e7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .muted { color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
@@ -321,8 +385,37 @@
 
   <main class="container-main" id="mainContainer">
     <section class="home-3d-stage" id="homeCard">
+      <div class="heavy-rays"></div>
+      <div class="heavy-shine-bg"></div>
+
       <div class="brand-3d-title">DHAMAKA.AI</div>
-      <div class="logo-3d-orb" id="homeLogoOrb">DH</div>
+
+      <div class="d-crown-hero">
+        <svg class="crown-3d-badge" viewBox="0 0 120 72" xmlns="http://www.w3.org/2000/svg" aria-label="Crown">
+          <defs>
+            <linearGradient id="crownGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff5a8" />
+              <stop offset="45%" stop-color="#ffd54f" />
+              <stop offset="100%" stop-color="#d88a00" />
+            </linearGradient>
+            <linearGradient id="crownShade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b86b00" />
+              <stop offset="50%" stop-color="#ffe066" />
+              <stop offset="100%" stop-color="#9e5800" />
+            </linearGradient>
+          </defs>
+          <path d="M12 54 L6 18 L34 38 L60 10 L86 38 L114 18 L108 54 Z" fill="url(#crownGold)" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round" />
+          <rect x="14" y="52" width="92" height="12" rx="6" fill="url(#crownShade)" stroke="#ffe58f" stroke-width="2" />
+          <circle cx="60" cy="10" r="5" fill="#fff9c4" />
+          <circle cx="6" cy="18" r="4.5" fill="#8ab4f8" />
+          <circle cx="114" cy="18" r="4.5" fill="#8ab4f8" />
+          <circle cx="38" cy="58" r="3" fill="#ff5252" />
+          <circle cx="60" cy="58" r="3.5" fill="#8ab4f8" />
+          <circle cx="82" cy="58" r="3" fill="#69f0ae" />
+        </svg>
+        <div class="letter-d-3d"><span>D</span></div>
+      </div>
+
       <button class="btn-start-big" type="button" id="startBtn">✦ Start</button>
     </section>
 
@@ -373,24 +466,24 @@
   </div>
 
   <script>
-    let coins = Number(localStorage.getItem("dhamaka_coins_v12") || 300);
-    let creatorBalance = Number(localStorage.getItem("dhamaka_creator_v12") || 0);
-    let withdrawableBalance = Number(localStorage.getItem("dhamaka_withdraw_v12") || 0);
-    let refCount = Number(localStorage.getItem("dhamaka_ref_count_v12") || 0);
-    let refBonus = Number(localStorage.getItem("dhamaka_ref_bonus_v12") || 0);
-    let instBonus = Number(localStorage.getItem("dhamaka_inst_bonus_v12") || 0);
-    let activeRefCode = localStorage.getItem("dhamaka_active_ref_v12") || "";
+    let coins = Number(localStorage.getItem("dhamaka_coins_v15") || 300);
+    let creatorBalance = Number(localStorage.getItem("dhamaka_creator_v15") || 0);
+    let withdrawableBalance = Number(localStorage.getItem("dhamaka_withdraw_v15") || 0);
+    let refCount = Number(localStorage.getItem("dhamaka_ref_count_v15") || 0);
+    let refBonus = Number(localStorage.getItem("dhamaka_ref_bonus_v15") || 0);
+    let instBonus = Number(localStorage.getItem("dhamaka_inst_bonus_v15") || 0);
+    let activeRefCode = localStorage.getItem("dhamaka_active_ref_v15") || "";
     let chats = [];
     let activeChatId = "";
     let attachments = [];
-    let lightMode = localStorage.getItem("dhamaka_light_v12") === "1";
+    let lightMode = localStorage.getItem("dhamaka_light_v15") === "1";
 
-    try { chats = JSON.parse(localStorage.getItem("dhamaka_chats_v12") || "[]"); } catch (_) { chats = []; }
+    try { chats = JSON.parse(localStorage.getItem("dhamaka_chats_v15") || "[]"); } catch (_) { chats = []; }
     if (!Array.isArray(chats) || !chats.length) {
       activeChatId = "c_" + Date.now();
       chats = [{ id: activeChatId, title: "नयाँ च्याट", messages: [] }];
     } else {
-      activeChatId = localStorage.getItem("dhamaka_active_chat_v12") || chats[0].id;
+      activeChatId = localStorage.getItem("dhamaka_active_chat_v15") || chats[0].id;
     }
 
     const leftDrawer = document.getElementById("leftDrawer");
@@ -409,6 +502,25 @@
     const plusMenu = document.getElementById("plusMenu");
     const attStrip = document.getElementById("attStrip");
 
+    function scrollToLatestMessage() {
+      const jump = () => {
+        chatBox.scrollTop = chatBox.scrollHeight;
+        const lastMsg = chatBox.lastElementChild;
+        if (lastMsg) {
+          lastMsg.scrollIntoView({ behavior: "smooth", block: "end" });
+        }
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: "smooth"
+        });
+      };
+      requestAnimationFrame(() => {
+        jump();
+        setTimeout(jump, 120);
+        setTimeout(jump, 300);
+      });
+    }
+
     function updateKeyboardDockPosition() {
       if (!chatDock.classList.contains("active-chat")) {
         chatDock.style.transform = "";
@@ -420,15 +532,18 @@
         const keyboardOffset = Math.max(0, (window.innerHeight - vv.height - vv.offsetTop));
         chatDock.style.transform = `translate3d(0, ${-keyboardOffset}px, 0)`;
         const dockHeight = chatDock.getBoundingClientRect().height || 76;
-        mainContainer.style.paddingBottom = `${Math.round(dockHeight + keyboardOffset + 24)}px`;
+        mainContainer.style.paddingBottom = `${Math.round(dockHeight + keyboardOffset + 32)}px`;
       } else {
         chatDock.style.transform = "";
-        mainContainer.style.paddingBottom = "144px";
+        mainContainer.style.paddingBottom = "152px";
       }
     }
 
     if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", updateKeyboardDockPosition);
+      window.visualViewport.addEventListener("resize", () => {
+        updateKeyboardDockPosition();
+        if (chatCard.style.display !== "none") scrollToLatestMessage();
+      });
       window.visualViewport.addEventListener("scroll", updateKeyboardDockPosition);
     }
     window.addEventListener("resize", updateKeyboardDockPosition);
@@ -437,8 +552,7 @@
       updateKeyboardDockPosition();
       setTimeout(() => {
         updateKeyboardDockPosition();
-        msgInput.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        chatBox.scrollTop = chatBox.scrollHeight;
+        scrollToLatestMessage();
       }, 220);
     });
     msgInput.addEventListener("blur", () => {
@@ -475,20 +589,20 @@
         `Ref (20%): ${refBonus.toFixed(2)} | Inst (20%): ${instBonus.toFixed(2)} | Creator (60%): ${creatorBalance.toFixed(2)}`;
       document.getElementById("myRefBox").textContent = `Code: ${code}${activeRefCode ? " | Applied: " + activeRefCode : ""}`;
       try {
-        localStorage.setItem("dhamaka_coins_v12", String(coins));
-        localStorage.setItem("dhamaka_creator_v12", String(creatorBalance));
-        localStorage.setItem("dhamaka_withdraw_v12", String(withdrawableBalance));
-        localStorage.setItem("dhamaka_ref_count_v12", String(refCount));
-        localStorage.setItem("dhamaka_ref_bonus_v12", String(refBonus));
-        localStorage.setItem("dhamaka_inst_bonus_v12", String(instBonus));
-        localStorage.setItem("dhamaka_active_ref_v12", activeRefCode);
+        localStorage.setItem("dhamaka_coins_v15", String(coins));
+        localStorage.setItem("dhamaka_creator_v15", String(creatorBalance));
+        localStorage.setItem("dhamaka_withdraw_v15", String(withdrawableBalance));
+        localStorage.setItem("dhamaka_ref_count_v15", String(refCount));
+        localStorage.setItem("dhamaka_ref_bonus_v15", String(refBonus));
+        localStorage.setItem("dhamaka_inst_bonus_v15", String(instBonus));
+        localStorage.setItem("dhamaka_active_ref_v15", activeRefCode);
       } catch (_) {}
     }
 
     function saveChats() {
       try {
-        localStorage.setItem("dhamaka_chats_v12", JSON.stringify(chats.slice(0, 20)));
-        localStorage.setItem("dhamaka_active_chat_v12", activeChatId);
+        localStorage.setItem("dhamaka_chats_v15", JSON.stringify(chats.slice(0, 20)));
+        localStorage.setItem("dhamaka_active_chat_v15", activeChatId);
       } catch (_) {}
     }
 
@@ -510,7 +624,7 @@
           homeCard.style.display = "none";
           chatCard.style.display = "flex";
           syncWorkspaceMode();
-          renderMessages();
+          renderMessages(true);
           renderHistory();
           leftDrawer.classList.remove("open");
         };
@@ -518,7 +632,7 @@
       });
     }
 
-    function renderMessages() {
+    function renderMessages(shouldScroll = true) {
       const c = getActiveChat();
       chatBox.innerHTML = "";
       c.messages.forEach((m) => {
@@ -544,7 +658,9 @@
         }
         chatBox.appendChild(div);
       });
-      chatBox.scrollTop = chatBox.scrollHeight;
+      if (shouldScroll) {
+        scrollToLatestMessage();
+      }
     }
 
     function applyTheme() {
@@ -591,10 +707,8 @@
       const initials = ((parts[0]?.[0] || "C") + (parts[1]?.[0] || "B")).toUpperCase();
 
       const av = document.getElementById("profileAvatar");
-      const homeOrb = document.getElementById("homeLogoOrb");
       const topProfBtn = document.getElementById("profileToggleBtn");
       av.innerHTML = "";
-      homeOrb.innerHTML = "";
 
       if (photo) {
         const img1 = document.createElement("img");
@@ -602,15 +716,9 @@
         img1.alt = "Icon";
         av.appendChild(img1);
 
-        const img2 = document.createElement("img");
-        img2.src = photo;
-        img2.alt = "3D Logo";
-        homeOrb.appendChild(img2);
-
         topProfBtn.innerHTML = `<img src="${photo}" alt="Profile" />`;
       } else {
         av.textContent = initials;
-        homeOrb.textContent = "DH";
         topProfBtn.textContent = "👤";
       }
       refreshBalancesAndRef();
@@ -644,7 +752,7 @@
       homeCard.style.display = "none";
       chatCard.style.display = "flex";
       syncWorkspaceMode();
-      renderMessages();
+      renderMessages(true);
       msgInput.focus();
     };
 
@@ -654,7 +762,7 @@
       activeChatId = id;
       saveChats();
       renderHistory();
-      renderMessages();
+      renderMessages(false);
       homeCard.style.display = "none";
       chatCard.style.display = "flex";
       syncWorkspaceMode();
@@ -708,7 +816,7 @@
 
     document.getElementById("openApiSettingsBtn").onclick = () => {
       apiCard.style.display = apiCard.style.display === "none" ? "flex" : "none";
-      document.getElementById("apiKeyInput").value = localStorage.getItem("dhamaka_key_v12") || "";
+      document.getElementById("apiKeyInput").value = localStorage.getItem("dhamaka_key_v15") || "";
       rightDrawer.classList.remove("open");
     };
 
@@ -731,33 +839,33 @@
     document.getElementById("saveApiBtn").onclick = () => {
       const k = document.getElementById("apiKeyInput").value.trim();
       if (!k) { setStatus("कृपया Gemini API Key राख्नुहोस्।"); return; }
-      try { localStorage.setItem("dhamaka_key_v12", k); } catch (_) {}
+      try { localStorage.setItem("dhamaka_key_v15", k); } catch (_) {}
       apiCard.style.display = "none";
       setStatus("Gemini API Key सेभ भयो! अब च्याट चल्छ।", true);
     };
 
     document.getElementById("clearApiBtn").onclick = () => {
-      try { localStorage.removeItem("dhamaka_key_v12"); } catch (_) {}
+      try { localStorage.removeItem("dhamaka_key_v15"); } catch (_) {}
       document.getElementById("apiKeyInput").value = "";
       setStatus("API Key हटाइयो।", true);
     };
 
     document.getElementById("toggleThemeBtn").onclick = () => {
       lightMode = !lightMode;
-      try { localStorage.setItem("dhamaka_light_v12", lightMode ? "1" : "0"); } catch (_) {}
+      try { localStorage.setItem("dhamaka_light_v15", lightMode ? "1" : "0"); } catch (_) {}
       applyTheme();
     };
 
     document.getElementById("savePinBtn").onclick = () => {
       const pin = document.getElementById("pinInput").value.trim();
       if (pin.length < 4) { setStatus("कम्तीमा ४ अंक/अक्षरको PIN राख्नुहोस्।"); return; }
-      try { localStorage.setItem("dhamaka_pin_v12", pin); } catch (_) {}
+      try { localStorage.setItem("dhamaka_pin_v15", pin); } catch (_) {}
       document.getElementById("pinInput").value = "";
       setStatus("PIN सेट भयो!", true);
     };
 
     document.getElementById("lockAppBtn").onclick = () => {
-      const savedPin = localStorage.getItem("dhamaka_pin_v12") || "";
+      const savedPin = localStorage.getItem("dhamaka_pin_v15") || "";
       if (!savedPin) { setStatus("पहिले PIN सेट गर्नुहोस्।"); return; }
       const entered = prompt("PIN लेखेर अनलक गर्नुहोस्:");
       if (entered === savedPin) setStatus("अनलक भयो!", true);
@@ -949,7 +1057,7 @@
       if (!text && !filesCopy.length) { setStatus("कृपया म्यासेज लेख्नुहोस्, बोल्नुहोस्, वा फाइल छान्नुहोस्।"); return; }
       if (coins < 5) { setStatus("कोइन पुगेन।"); return; }
 
-      const key = localStorage.getItem("dhamaka_key_v12") || "";
+      const key = localStorage.getItem("dhamaka_key_v15") || "";
       if (!key) {
         apiCard.style.display = "flex";
         setStatus("Gemini API Key राखिएको छैन — माथिको बक्समा API Key राखी Save API Key थिच्नुहोस्।");
@@ -964,9 +1072,10 @@
       c.messages.push({ role: "user", text, files: filesCopy.map((f) => f.name) });
       saveChats();
       renderHistory();
-      renderMessages();
+      renderMessages(true);
 
       msgInput.value = "";
+      msgInput.dispatchEvent(new Event("input"));
       attachments = [];
       renderAtts();
       coins -= 5;
@@ -1038,7 +1147,7 @@
           c.messages.push({ role: "ai", text: data.candidates?.[0]?.content?.parts?.[0]?.text || "जवाफ आएन।" });
         }
         saveChats();
-        renderMessages();
+        renderMessages(true);
       } catch (e) {
         coins += 5;
         refreshBalancesAndRef();
@@ -1060,7 +1169,7 @@
     loadProfile();
     updateCalc();
     renderHistory();
-    renderMessages();
+    renderMessages(false);
     syncWorkspaceMode();
   </script>
 </body>
