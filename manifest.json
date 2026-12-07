@@ -1,0 +1,23 @@
+{
+  "name": "DHAMAKA.AI",
+  "short_name": "DHAMAKA.AI",
+  "start_url": "/DHAMAKA-3D-MAKER/",
+  "scope": "/DHAMAKA-3D-MAKER/",
+  "display": "standalone",
+  "background_color": "#131314",
+  "theme_color": "#131314",
+  "icons": [
+    {
+      "src": "https://bhattchandrasekhar444-dev.github.io/DHAMAKA-3D-MAKER/",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://bhattchandrasekhar444-dev.github.io/DHAMAKA-3D-MAKER/",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
