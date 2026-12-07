@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
-  <title>DHAMAKA.AI - Your personal</title>
+  <title>DHAMAKA.AI - Your personal</title><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#131314">
   <style>
     :root {
       --bg: #131314;
@@ -1172,5 +1173,12 @@
     renderMessages(false);
     syncWorkspaceMode();
   </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
 </body>
 </html>
